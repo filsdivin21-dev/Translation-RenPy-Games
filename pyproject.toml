@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renpy-pipeline"
+version = "0.1.0"
+description = "Standalone extraction, masking, validation and tl/ generation for Ren'Py games"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Translation-RenPy-Games contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+renpy-pipeline = "renpy_pipeline.cli:main"
+
+[tool.setuptools]
+packages = ["renpy_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

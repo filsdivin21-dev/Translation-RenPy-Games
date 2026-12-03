@@ -1,0 +1,65 @@
+"""Optional engine-level test: lint generated files with a real Ren'Py SDK.
+
+This test only runs when ``RENPY_SDK`` points to an unpacked SDK.  It is the
+strongest check we can provide, because ``renpy lint`` parses the scripts with
+the engine's own lexer and init system.
+
+Example (PowerShell)::
+
+    $env:RENPY_SDK = "C:\\path\\to\\renpy-8.5.3-sdk"
+    python -m pytest tests/test_sdk_lint.py -v
+"""
+
+from __future__ import annotations
+
+import os
+import pathlib
+import shutil
+import subprocess
+
+import pytest
+
+from renpy_pipeline import generate, scan
+
+SDK = os.environ.get("RENPY_SDK")
+
+pytestmark = pytest.mark.skipif(
+    not SDK, reason="set RENPY_SDK to an unpacked Ren'Py SDK to run this test"
+)
+
+
+def _launcher(sdk: pathlib.Path) -> pathlib.Path | None:
+    candidates = [
+        sdk / "renpy.exe",
+        sdk / "lib" / "py3-windows-x86_64" / "renpy.exe",
+        sdk / "renpy.sh",
+        sdk / "renpy.py",
+    ]
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def test_generated_files_pass_engine_lint(
+    tmp_path: pathlib.Path, sample_game: pathlib.Path
+) -> None:
+    sdk = pathlib.Path(SDK)
+    launcher = _launcher(sdk)
+    assert launcher is not None, f"no Ren'Py launcher found in {sdk}"
+
+    project = tmp_path / "project"
+    shutil.copytree(sample_game, project)
+
+    units = scan.scan_tree(project)
+    translations = {unit.id: unit.source for unit in units.units}
+    generate.write_strings_tree(units.units, translations, "french", str(project / "game"))
+
+    result = subprocess.run(
+        [str(launcher), str(project), "lint"],
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+
+    assert result.returncode == 0, f"STDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}"
