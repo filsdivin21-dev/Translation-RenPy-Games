@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Pipeline output (never commit generated translations or rebuilt APKs)
+out/
+output/
+work/
+_inventory/
+_reports/
+*.apk
+*.apks
+*.aab
+*.keystore
+*.jks
+*.pem
+
+# Local Ren'Py SDK / saves
+saves/
+log.txt
+traceback.txt
+errors.txt
