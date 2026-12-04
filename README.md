@@ -9,20 +9,26 @@ games stay outside the repository and only the pipeline is versioned here.
 ## Status
 
 Phase 1 delivers a standalone pipeline (extraction, masking, validation and
-native `tl/` generation).  It has no runtime dependency: Python 3.10+ and the
-standard library are enough.  See [`reports/PHASE1_REPORT.md`](reports/PHASE1_REPORT.md)
-for exactly what is tested, what is still missing and what was verified on real
-decompiled games.
+native `tl/` generation).  Phase 2 hardens it for **direct AI translation**:
+masking is optional, and unmasked translations are still checked for tags,
+interpolations, escapes and structure.  It has no runtime dependency: Python
+3.10+ and the standard library are enough.  See
+[`reports/PHASE1_REPORT.md`](reports/PHASE1_REPORT.md) and
+[`reports/PHASE2_REPORT.md`](reports/PHASE2_REPORT.md) for exactly what is
+tested, what is still missing and what was verified on real decompiled games.
 
 ## What the pipeline does
 
 1. **Extract** translatable units from decompiled `.rpy` scripts (say
-   statements, menu choices, `_()` strings, `translate <lang> strings` keys).
-2. **Mask** every protected fragment (`{b}`, `{color=#fff}`, `[player_name]`,
-   `{{`, `[[`, `%%`, `\n`) behind opaque markers so it cannot be rewritten.
+   statements, menu choices, `_()`/`_p()` strings, static screen text,
+   triple-quoted monologues, `translate <lang> strings` keys).
+2. **Mask** (optional) every protected fragment (`{b}`, `{color=#fff}`,
+   `[player_name]`, `{{`, `[[`, `%%`, `\n`) behind opaque markers so it cannot
+   be rewritten.  Direct, unmasked translations are supported and validated.
 3. **Validate** each source/translation pair: every protected fragment must be
    present with the same multiplicity, no marker may survive, the result must be
-   a valid Ren'Py literal.
+   a valid Ren'Py literal, and no control character or prose-free value may
+   slip through.
 4. **Generate** native translation files:
    * `translate <language> strings:` with `old`/`new` pairs, or
    * `translate <language> <identifier>:` blocks filled into the skeletons
@@ -43,10 +49,14 @@ Two output layouts are supported:
 # 1. Inventory a decompiled game (read-only)
 python -m renpy_pipeline scan path\to\decompiled\assets\x-game --json units.json
 
-# 2. Mask protected fragments before sending text to a translator
+# 2. Optional: mask protected fragments before sending text to a translator.
+#    Direct (unmasked) translation works too; skip this step for AI agents that
+#    reliably preserve tags and interpolations.
 python -m renpy_pipeline mask units.json --json masked.json
 
 # 3. Validate a batch of translations: [{ "id", "source", "translation" }]
+#    Provider-neutral aliases are accepted: unit_id/key for id, and
+#    text/target/output for translation.
 python -m renpy_pipeline validate pairs.json --json report.json
 
 # 4. Generate tl/french files (refuses to overwrite by default)

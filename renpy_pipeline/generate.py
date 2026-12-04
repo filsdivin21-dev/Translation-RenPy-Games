@@ -179,7 +179,17 @@ def build_string_entries(
     for unit in units:
         if language is not None and unit.language not in (None, language):
             continue
-        translation = translations.get(unit.id)
+
+        # Agents may key their output either by the stable unit id or by the
+        # source text.  Both are neutral formats; no provider schema is
+        # involved.  The id wins when both are present.
+        if unit.id in translations:
+            translation = translations[unit.id]
+        elif unit.source in translations:
+            translation = translations[unit.source]
+        else:
+            translation = None
+
         if not (translation or "").strip():
             skipped += 1
             continue

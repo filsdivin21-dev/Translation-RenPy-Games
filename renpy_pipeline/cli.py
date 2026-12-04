@@ -33,17 +33,62 @@ def _load_units(path: str) -> list[Unit]:
     return [Unit.from_dict(item) for item in payload]
 
 
-def _load_translations(path: str) -> dict[str, str]:
-    payload = _load_json(path)
-    if isinstance(payload, list):
-        return {
-            item["id"]: item.get("translation", "")
-            for item in payload
-            if "id" in item
-        }
+def _coerce_translation(value) -> str:
+    """Accept the small set of neutral value shapes agents commonly emit."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        for key in ("translation", "text", "target", "output"):
+            if key in value:
+                return _coerce_translation(value[key])
+        return ""
+    return str(value)
+
+
+def normalize_translations(payload) -> dict[str, str]:
+    """Normalize provider-neutral translation output to ``{id: text}``.
+
+    Supported shapes (no OpenAI/Anthropic/DeepSeek/Qwen schema is required):
+
+    * ``{"unit_id": "text", ...}``
+    * ``[{"id": "unit_id", "translation": "text"}, ...]``
+    * the same list with ``text``, ``target`` or ``output`` instead of
+      ``translation``
+    * a wrapper ``{"translations": <one of the above>}`` (or ``results``)
+
+    Unknown entries are ignored; a non-object/list payload is an error.
+    """
     if isinstance(payload, dict):
-        return {str(key): str(value) for key, value in payload.items()}
-    raise ValueError("translations must be a JSON object or a list of {id, translation}")
+        for wrapper in ("translations", "results"):
+            if wrapper in payload:
+                return normalize_translations(payload[wrapper])
+        return {str(key): _coerce_translation(value) for key, value in payload.items()}
+
+    if isinstance(payload, list):
+        result: dict[str, str] = {}
+        for item in payload:
+            if not isinstance(item, dict):
+                continue
+            key = item.get("id", item.get("unit_id", item.get("key")))
+            if key is None:
+                continue
+            value = item.get(
+                "translation",
+                item.get("text", item.get("target", item.get("output"))),
+            )
+            result[str(key)] = _coerce_translation(value)
+        return result
+
+    raise ValueError(
+        "translations must be a JSON object, a list of {id, translation}, "
+        "or a wrapper with a 'translations'/'results' key"
+    )
+
+
+def _load_translations(path: str) -> dict[str, str]:
+    return normalize_translations(_load_json(path))
 
 
 def _print_report(report: validate.Report) -> None:

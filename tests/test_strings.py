@@ -54,3 +54,36 @@ def test_parse_literal_rejects_multiline() -> None:
 def test_escape_rejects_nul() -> None:
     with pytest.raises(strings.LiteralError):
         strings.escape("a\x00b")
+
+
+def test_reformat_p_matches_engine_rules() -> None:
+    text = (
+        "\n"
+        "    These two lines will be combined together\n"
+        "    to form a long line.\n"
+        "\n"
+        "    This line will be separate.\n"
+        "    "
+    )
+    assert strings.reformat_p(text) == (
+        "These two lines will be combined together to form a long line."
+        "\n\nThis line will be separate."
+    )
+
+
+def test_reformat_p_breaks_on_p_tag_without_blank_line() -> None:
+    assert strings.reformat_p("First{p}\nSecond") == "First{p}Second"
+    assert strings.reformat_p("First{p}\n\nSecond") == "First{p}\n\nSecond"
+
+
+def test_parse_python_literal_uses_python_rules() -> None:
+    assert strings.parse_python_literal('"""Hello\nthere"""') == "Hello\nthere"
+    assert strings.parse_python_literal('r"""raw \\n"""') == "raw \\n"
+    assert strings.parse_python_literal("'''single'''") == "single"
+
+
+def test_parse_python_literal_rejects_non_strings() -> None:
+    with pytest.raises(strings.LiteralError):
+        strings.parse_python_literal("123")
+    with pytest.raises(strings.LiteralError):
+        strings.parse_python_literal('b"bytes"')

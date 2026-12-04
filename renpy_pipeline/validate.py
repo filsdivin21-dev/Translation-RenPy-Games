@@ -122,6 +122,19 @@ def validate_text(
     if "\x00" in translation:
         report.add(ERROR, "CONTROL_CHAR", "translation contains a NUL character", unit_id)
 
+    for char in translation:
+        code = ord(char)
+        if char == "\x00":
+            continue
+        if (code < 0x20 and char not in "\n\t\r") or code == 0x7F:
+            report.add(
+                ERROR,
+                "CONTROL_CHAR",
+                f"translation contains control character U+{code:04X}",
+                unit_id,
+            )
+            break
+
     missing, extra = _diff_tokens(source, translation)
     for (kind, fragment), count in sorted(missing.items()):
         report.add(
@@ -138,16 +151,30 @@ def validate_text(
             unit_id,
         )
 
-    if strict_order:
-        source_sequence = mask.token_sequence(source)
-        translation_sequence = mask.token_sequence(translation)
-        if source_sequence != translation_sequence and not missing and not extra:
-            report.add(
-                ERROR,
-                "TOKEN_ORDER",
-                "protected fragments were reordered",
-                unit_id,
-            )
+    source_sequence = mask.token_sequence(source)
+    translation_sequence = mask.token_sequence(translation)
+    if source_sequence != translation_sequence and not missing and not extra:
+        # Reordering tags is often harmless ({b}...{/b} vs a swapped pair is
+        # not), but it is never silently accepted: strict mode makes it fatal,
+        # the default mode surfaces it as a warning.
+        report.add(
+            ERROR if strict_order else WARNING,
+            "TOKEN_ORDER",
+            "protected fragments were reordered",
+            unit_id,
+        )
+
+    source_prose = "".join(mask.split_prose(source))
+    translation_prose = "".join(mask.split_prose(translation))
+    if any(char.isalpha() for char in source_prose) and not any(
+        char.isalpha() for char in translation_prose
+    ):
+        report.add(
+            WARNING,
+            "NO_PROSE",
+            "translation contains no prose (only tags, interpolations or punctuation)",
+            unit_id,
+        )
 
     if len(source) >= 10 and len(translation) > max(40.0, len(source) * max_ratio):
         report.add(
@@ -166,14 +193,52 @@ def validate_text(
 
 
 def validate_pairs(pairs: list[dict], *, strict_order: bool = False) -> Report:
-    """Validate ``[{"id", "source", "translation"}, ...]`` entries."""
+    """Validate ``[{"id", "source", "translation"}, ...]`` entries.
+
+    Duplicate ids are rejected: two different translations for the same unit
+    cannot both reach the generated file, so one of them would silently win.
+    """
     report = Report()
-    for pair in pairs:
+    seen: set[str] = set()
+
+    for index, pair in enumerate(pairs):
+        if not isinstance(pair, dict):
+            report.checked += 1
+            report.add(ERROR, "INVALID_PAIR", f"pair #{index + 1} is not an object")
+            continue
+
+        source = pair.get("source", pair.get("original", ""))
+        translation = pair.get(
+            "translation",
+            pair.get("text", pair.get("target", pair.get("output", ""))),
+        )
+        unit_id = pair.get("id", pair.get("unit_id", pair.get("key")))
+        if not isinstance(source, str) or not isinstance(translation, str):
+            report.checked += 1
+            report.add(
+                ERROR,
+                "INVALID_PAIR",
+                f"pair #{index + 1}: source and translation must be strings",
+                str(unit_id) if unit_id is not None else None,
+            )
+            continue
+
+        key = str(unit_id) if unit_id is not None else None
+        if key is not None:
+            if key in seen:
+                report.add(
+                    ERROR,
+                    "DUPLICATE_ID",
+                    f"duplicate unit id {key!r}",
+                    key,
+                )
+            seen.add(key)
+
         report.extend(
             validate_text(
-                pair.get("source", ""),
-                pair.get("translation", ""),
-                unit_id=pair.get("id"),
+                source,
+                translation,
+                unit_id=key,
                 strict_order=strict_order,
             )
         )

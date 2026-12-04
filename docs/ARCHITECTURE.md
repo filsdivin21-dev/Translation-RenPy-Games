@@ -25,11 +25,11 @@ decompiled game (read-only)
 
 | Module | Responsibility |
 | --- | --- |
-| `strings.py` | Ren'Py literal parsing/rendering.  Unescaping mirrors `renpy/lexer.py` (`Lexer.string`), including whitespace collapsing and `\{`, `\[`, `\%`, `\n`, `\uXXXX`. |
-| `mask.py` | Replace protected fragments with `[[R<n>]]` markers, restore them, and expose token multisets/sequences for validation. |
-| `scan.py` | Line-based extraction of say statements, menu choices, `_()` calls and `translate <lang> strings` `old` keys from `.rpy` files. |
+| `strings.py` | Ren'Py literal parsing/rendering.  Unescaping mirrors `renpy/lexer.py` (`Lexer.string`), including whitespace collapsing and `\{`, `\[`, `\%`, `\n`, `\uXXXX`.  Also parses triple-quoted Python literals and mirrors `_p` reformatting. |
+| `mask.py` | Replace protected fragments with `[[R<n>]]` markers, restore them, and expose token multisets/sequences for validation.  Masking is optional; direct translations validate without it. |
+| `scan.py` | Line-based extraction of say statements, menu choices, `_()` calls, `_p("""...""")` values, screen `text`/`textbutton`/`label` literals, triple-quoted monologues, and `translate <lang> strings` `old` keys from `.rpy` files. |
 | `native.py` | Parse and fill the skeletons produced by `renpy translate`; never invent an identifier. |
-| `validate.py` | Token-preservation gate, literal validity, language consistency, duplicate detection, `config.language` audit. |
+| `validate.py` | Token-preservation gate, literal validity, language consistency, duplicate detection, control-character and prose checks, `config.language` audit. |
 | `generate.py` | Render `translate <language> strings:` or `<identifier>:` blocks, in `pc` or `apk` layout. |
 | `xprefix.py` | Add/strip the Android `x-` prefix per path component and rebuild a `game/` tree from `assets/x-game`. |
 | `cli.py` | `python -m renpy_pipeline <command>` entry point. |
@@ -58,8 +58,9 @@ decompiled game (read-only)
 * `id` is `file:line`, suffixed with `#2`, `#3`... if two units share a line.
   It is an internal handle for the translation workflow, not a Ren'Py
   identifier.
-* `kind` is one of `say`, `menu`, `string` (`translate ... strings` key) or
-  `python_string` (`_()`).
+* `kind` is one of `say`, `menu`, `string` (`translate ... strings` key),
+  `python_string` (`_()` or `_p()`), `screen_string` (static screen text) or
+  `monologue` (one paragraph of a triple-quoted say string).
 
 ## Identifier strategy
 
@@ -115,12 +116,18 @@ reverse operation for a desktop SDK.
 ## Known limitations
 
 * The scanner is line based.  Ren'Py say/menu strings cannot span physical
-  lines, so this is exact for those constructs, but screen-language strings
-  (`text "..."` without `_()`) are not extracted.  They are handled by the
-  native `renpy translate` route.
-* Python string literals that are not wrapped in `_()` are not extracted by
-  design: translating them would change program behaviour.
-* Triple-quoted (monologue) strings are not scanned yet.
+  lines, so this is exact for those constructs.  Triple-quoted strings are
+  handled by a separate pre-pass; a string that opens and closes on the same
+  physical line is handled by the normal line scanner.
+* Screen-language `text`/`textbutton`/`label` literals are extracted only when
+  they are static positional expressions.  `text "..." + variable`,
+  `substitute False`, and strings that contain no prose after removing tags and
+  interpolations (for example `"[config.name!t]"`) are skipped.
+* Python string literals that are not wrapped in `_()`/`_p()` are not extracted
+  by design: translating them would change program behaviour.
+* Monologue paragraphs follow `Lexer.triple_string`: lines are stripped,
+  joined with spaces, and split on blank lines (`rpy monologue` can change the
+  delimiter).  `{clear}` paragraphs are not dialogue and are skipped.
 * The validator checks structure, not translation quality or meaning.
 * `config.language` inside an `init python:` block is detected by the audit
   only when written as a literal assignment on one line.

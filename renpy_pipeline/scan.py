@@ -1,4 +1,4 @@
-"""Extraction of translatable units from decompiled Ren'Py scripts.
+r'''Extraction of translatable units from decompiled Ren'Py scripts.
 
 Supported sources:
 
@@ -6,11 +6,15 @@ Supported sources:
 * menu choices: ``"Say hello":``
 * ``translate <lang> strings:`` ``old``/``new`` pairs (when scanning tl files)
 * strings wrapped in ``_()`` (including inside ``python:`` blocks)
+* literal strings in screen language (``text``, ``textbutton``, ``label``)
+* triple-quoted monologue say statements (``e """..."""``), split into
+  paragraphs exactly like the engine
 
-The scanner is line based on purpose: Ren'Py say/menu strings cannot span
-physical lines (a newline must be written ``\\n``), so a line scanner is exact
-for those constructs and much easier to audit than a full parser.
-"""
+The scanner is line based for ordinary statements: Ren'Py say/menu strings
+cannot span physical lines (a newline must be written ``\n``), so a line
+scanner is exact for those constructs.  Triple-quoted strings are the one
+multi-line construct and get a dedicated pre-pass.
+'''
 
 from __future__ import annotations
 
@@ -24,20 +28,43 @@ KIND_SAY = "say"
 KIND_MENU = "menu"
 KIND_STRING = "string"
 KIND_PYTHON = "python_string"
+KIND_SCREEN = "screen_string"
+KIND_MONOLOGUE = "monologue"
+
+# One Ren'Py string literal, with any of the three accepted delimiters.
+_STRING = (
+    r"r?(?:"
+    r'"(?:[^"\\\n]|\\.)*"'
+    r"|'(?:[^'\\\n]|\\.)*'"
+    r"|`(?:[^`\\\n]|\\.)*`"
+    r")"
+)
 
 _PY_OPEN_RE = re.compile(
     r"^(?:init(?:\s+-?\d+)?\s+)?python"
     r"(?:\s+(?:hide|early|in\s+[A-Za-z_][\w.]*))?\s*:\s*$"
 )
 _TRANSLATE_RE = re.compile(r"^translate\s+(\S+)\s+(\S+)\s*:\s*$")
-_OLD_NEW_RE = re.compile(r'^(old|new)\s+("(?:[^"\\\n]|\\.)*")\s*$')
-_MENU_RE = re.compile(r'^("(?:[^"\\\n]|\\.)*")\s*(?:if\s+.+)?\s*:\s*$')
+_OLD_NEW_RE = re.compile(rf"^(old|new)\s+({_STRING})\s*$")
+_MENU_RE = re.compile(rf"^({_STRING})\s*(?:if\s+.+)?\s*:\s*$")
 _SAY_WHO_RE = re.compile(
-    r'^([A-Za-z_][\w.]*(?:\s+(?:@|[A-Za-z_][\w.]*))*)\s+'
-    r'("(?:[^"\\\n]|\\.)*")\s*(.*)$'
+    rf"^([A-Za-z_][\w.]*(?:\s+(?:@|[A-Za-z_][\w.]*))*)\s+"
+    rf"({_STRING})\s*(.*)$"
 )
-_SAY_BARE_RE = re.compile(r'^("(?:[^"\\\n]|\\.)*")\s*(.*)$')
-_CALL_RE = re.compile(r'_\s*\(\s*("(?:[^"\\\n]|\\.)*")\s*\)')
+_SAY_BARE_RE = re.compile(rf"^({_STRING})\s*(.*)$")
+_CALL_RE = re.compile(rf"_\s*\(\s*({_STRING})\s*\)")
+_SCREEN_OPEN_RE = re.compile(
+    r"^(?:init(?:\s+-?\d+)?\s+)?screen\s+"
+    r"[A-Za-z_]\w*\s*(?:\(.*\))?\s*:\s*$"
+)
+_SCREEN_RE = re.compile(rf"^(text|textbutton|label)\s+({_STRING})(.*)$")
+_SUBSTITUTE_FALSE_RE = re.compile(r"\bsubstitute\s*\(?\s*False\b")
+_RPY_MONOLOGUE_RE = re.compile(r"^rpy\s+monologue\s+(none|single|double)\s*$")
+_TRIPLE_DELIMITERS = ('"""', "'''", "```")
+_MONOLOGUE_DELIMITERS = {"none": "", "single": "\n", "double": "\n\n"}
+# A triple-quoted string passed to one of Ren'Py's translation functions.
+_P_TRIPLE_CALL_RE = re.compile(r"(?<![\w.])(?:_p|__|___|_)\s*\(\s*$")
+_LETTER_RE = re.compile(r"[^\W\d_]", re.UNICODE)
 
 # Statements that take a string literal but are *not* dialogue.
 NON_DIALOGUE_KEYWORDS = {
@@ -144,19 +171,19 @@ class ScanResult:
 
 def strip_comment(line: str) -> str:
     """Remove a trailing ``#`` comment, ignoring ``#`` inside string literals."""
-    in_string = False
+    quote = None
     escaped = False
     for index, char in enumerate(line):
-        if in_string:
+        if quote is not None:
             if escaped:
                 escaped = False
             elif char == "\\":
                 escaped = True
-            elif char == '"':
-                in_string = False
+            elif char == quote:
+                quote = None
         else:
-            if char == '"':
-                in_string = True
+            if char in "\"'`":
+                quote = char
             elif char == "#":
                 return line[:index]
     return line
@@ -172,9 +199,351 @@ def _valid_tail(tail: str) -> bool:
     tail = tail.strip()
     if not tail:
         return True
-    if '"' in tail or tail.endswith(":"):
+    if any(quote in tail for quote in "\"'`") or tail.endswith(":"):
         return False
     return True
+
+
+def _static_screen_expression(tail: str) -> bool:
+    """Reject screen text built from a literal plus an operator.
+
+    ``text "Hello"`` and ``text "Hello" size 20`` are static; ``text "Hello" +
+    name`` is a runtime expression whose full value (not the literal alone) is
+    the translation key, so extracting the literal would be wrong.
+    """
+    rest = tail.lstrip()
+    if not rest:
+        return True
+    return rest[0] not in "+-*/%.([{"
+
+
+def _strip_protected(text: str) -> str:
+    """Remove balanced tags/interpolations, including nested ``[...]``."""
+    out: list[str] = []
+    index = 0
+    length = len(text)
+
+    while index < length:
+        if text.startswith(("{{", "[[", "%%"), index):
+            out.append(" ")
+            index += 2
+            continue
+
+        char = text[index]
+        if char in "{[":
+            closing = "}" if char == "{" else "]"
+            depth = 1
+            cursor = index + 1
+            while cursor < length and depth:
+                if text[cursor] == char:
+                    depth += 1
+                elif text[cursor] == closing:
+                    depth -= 1
+                cursor += 1
+            if depth == 0:
+                out.append(" ")
+                index = cursor
+                continue
+
+        out.append(char)
+        index += 1
+
+    return "".join(out)
+
+
+def _has_translatable_prose(text: str) -> bool:
+    """Return true when a screen string contains more than interpolation noise.
+
+    ``text "[config.name!t]"`` and ``text "<"`` are valid Ren'Py displayables
+    but translating them is meaningless and risks breaking UI lookups.  We
+    require at least two letters after removing tags, interpolations and
+    doubled escapes, and reject formatting residues such as ``(px)``.
+    """
+    prose = _strip_protected(text)
+    letters = _LETTER_RE.findall(prose)
+    if len(letters) < 2:
+        return False
+
+    residue = prose.strip()
+    if (
+        residue.startswith("(")
+        and residue.endswith(")")
+        and len(letters) <= 3
+        and not any(char.isupper() for char in letters)
+    ):
+        return False
+
+    return True
+
+
+def _first_triple(
+    line: str, start: int = 0
+) -> tuple[int, str, bool] | None:
+    """Find the first triple-quoted string start at or after ``start``.
+
+    Returns ``(start, delimiter, raw)``.  Single-quoted strings and comments
+    are skipped so a ``\"\"\"`` inside ``"..."`` or after ``#`` is not treated as
+    a monologue.
+    """
+    index = start
+    length = len(line)
+    quote: str | None = None
+    escaped = False
+
+    while index < length:
+        char = line[index]
+
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+
+        if char == "#":
+            return None
+
+        if char in "\"'`":
+            for delimiter in _TRIPLE_DELIMITERS:
+                if line.startswith(delimiter, index):
+                    return index, delimiter, False
+            quote = char
+            index += 1
+            continue
+
+        if (
+            char == "r"
+            and index + 1 < length
+            and (index == 0 or not (line[index - 1].isalnum() or line[index - 1] in "_."))
+        ):
+            for delimiter in _TRIPLE_DELIMITERS:
+                if line.startswith(delimiter, index + 1):
+                    return index, delimiter, True
+
+        index += 1
+
+    return None
+
+
+def _find_triple_end(
+    text: str, content_start: int, delimiter: str
+) -> tuple[int, int] | None:
+    """Return ``(content_end, after_closing_delimiter)`` for a triple string."""
+    index = content_start
+    length = len(text)
+    while index < length:
+        if text[index] == "\\":
+            index += 2
+            continue
+        if text.startswith(delimiter, index):
+            return index, index + len(delimiter)
+        index += 1
+    return None
+
+
+def _mask_spans(text: str, spans: list[tuple[int, int]]) -> str:
+    """Blank out spans while preserving line numbers and indentation."""
+    if not spans:
+        return text
+
+    parts: list[str] = []
+    last = 0
+    for start, end in sorted(spans):
+        if start < last:
+            continue
+        parts.append(text[last:start])
+        parts.append(re.sub(r"[^\n]", " ", text[start:end]))
+        last = end
+    parts.append(text[last:])
+    return "".join(parts)
+
+
+def _extract_triple_strings(
+    text: str,
+    emitter: "_Emitter",
+    result: ScanResult,
+    relpath: str,
+) -> str:
+    """Extract monologue/``_p`` triple strings and blank every triple span.
+
+    Triple-quoted strings are the only multi-line construct in Ren'Py scripts.
+    They are common as Python docstrings, so they are also blanked inside
+    ``python:`` blocks to keep the line scanner from mistaking docstring prose
+    for dialogue.  A triple string inside a ``translate`` block is a
+    translation value, never a source unit.
+    """
+    lines = text.splitlines(keepends=True)
+    if not lines:
+        return text
+
+    offsets: list[int] = []
+    position = 0
+    for line in lines:
+        offsets.append(position)
+        position += len(line)
+
+    spans: list[tuple[int, int]] = []
+    python_indent: int | None = None
+    translate_indent: int | None = None
+    screen_indent: int | None = None
+    monologue_delimiter = "\n\n"
+    index = 0
+
+    while index < len(lines):
+        raw_line = lines[index]
+        line = raw_line.rstrip("\r\n")
+        stripped_full = line.lstrip()
+        indent = len(line) - len(stripped_full)
+
+        if not stripped_full.strip() or stripped_full.startswith("#"):
+            index += 1
+            continue
+
+        if python_indent is not None and indent <= python_indent:
+            python_indent = None
+        if translate_indent is not None and indent <= translate_indent:
+            translate_indent = None
+        if screen_indent is not None and indent <= screen_indent:
+            screen_indent = None
+
+        stripped = strip_comment(stripped_full).strip()
+
+        if python_indent is None:
+            if _PY_OPEN_RE.match(stripped):
+                python_indent = indent
+                index += 1
+                continue
+            if _TRANSLATE_RE.match(stripped):
+                translate_indent = indent
+                index += 1
+                continue
+            if _SCREEN_OPEN_RE.match(stripped):
+                screen_indent = indent
+                index += 1
+                continue
+
+            directive = _RPY_MONOLOGUE_RE.match(stripped)
+            if directive:
+                monologue_delimiter = _MONOLOGUE_DELIMITERS[directive.group(1)]
+                index += 1
+                continue
+
+        triple = _first_triple(line)
+        if triple is None:
+            index += 1
+            continue
+
+        start, delimiter, raw = triple
+        absolute_start = offsets[index] + start
+        content_start = absolute_start + (1 if raw else 0) + len(delimiter)
+        found = _find_triple_end(text, content_start, delimiter)
+
+        if found is None:
+            result.problems.append(
+                f"{relpath}:{index + 1}: unclosed triple-quoted string"
+            )
+            spans.append((absolute_start, len(text)))
+            break
+
+        content_end, after = found
+        body = text[content_start:content_end]
+        prefix = line[:start]
+
+        # A triple-quoted string passed to _(), __(), ___() or _p() is a
+        # Python string, not a Ren'Py monologue.  Extract its runtime value;
+        # inside a translate block it is a translation, not a source string.
+        call = _P_TRIPLE_CALL_RE.search(prefix)
+        if call is not None and translate_indent is None:
+            literal_text = text[absolute_start:after]
+            try:
+                value = strings.parse_python_literal(literal_text)
+            except strings.LiteralError as exc:
+                result.problems.append(f"{relpath}:{index + 1}: {exc}")
+            else:
+                if call.group(0).startswith("_p"):
+                    value = strings.reformat_p(value)
+                if value:
+                    emitter.add(
+                        kind=KIND_PYTHON,
+                        line=index + 1,
+                        literal=strings.render_literal(value),
+                        source=value,
+                    )
+        elif (
+            python_indent is None
+            and translate_indent is None
+            and screen_indent is not None
+        ):
+            # ``text """..."""`` is a Python expression in screen language.
+            screen_prefix = re.match(
+                r"^[ \t]*(?:text|textbutton|label)\s+$", prefix
+            )
+            if screen_prefix:
+                literal_text = text[absolute_start:after]
+                try:
+                    value = strings.parse_python_literal(literal_text)
+                except strings.LiteralError as exc:
+                    result.problems.append(f"{relpath}:{index + 1}: {exc}")
+                else:
+                    newline = text.find("\n", after)
+                    if newline == -1:
+                        newline = len(text)
+                    tail = text[after:newline]
+                    if (
+                        not _SUBSTITUTE_FALSE_RE.search(tail)
+                        and _has_translatable_prose(value)
+                    ):
+                        emitter.add(
+                            kind=KIND_SCREEN,
+                            line=index + 1,
+                            literal=strings.render_literal(value),
+                            source=value,
+                        )
+        elif (
+            python_indent is None
+            and translate_indent is None
+            and screen_indent is None
+        ):
+            say_prefix = re.match(
+                r"^[ \t]*(?:(?P<who>[A-Za-z_][\w.]*"
+                r"(?:\s+(?:@|[A-Za-z_][\w.]*))*)\s+)?$",
+                prefix,
+            )
+            is_say = False
+            speaker: str | None = None
+            if say_prefix:
+                who = say_prefix.group("who")
+                if not who or who.split()[0] not in NON_DIALOGUE_KEYWORDS:
+                    is_say = True
+                    speaker = who
+
+            if is_say and not raw:
+                newline = text.find("\n", after)
+                if newline == -1:
+                    newline = len(text)
+                tail = text[after:newline]
+                id_match = re.search(r"\bid\s+([A-Za-z_][\w.]*)", tail)
+                identifier = id_match.group(1) if id_match else None
+
+                for part in strings.monologue_parts(body, monologue_delimiter):
+                    if part == "{clear}":
+                        continue
+                    emitter.add(
+                        kind=KIND_MONOLOGUE,
+                        line=index + 1,
+                        literal=strings.render_literal(part),
+                        source=part,
+                        speaker=speaker,
+                        identifier=identifier,
+                    )
+
+        spans.append((absolute_start, after))
+        index = text.count("\n", 0, after) + 1
+
+    return _mask_spans(text, spans)
 
 
 def _is_tl_component(name: str) -> bool:
@@ -221,10 +590,15 @@ def scan_text(text: str, relpath: str = "<memory>") -> ScanResult:
     result = ScanResult()
     emitter = _Emitter(relpath)
 
+    # Triple-quoted strings are multi-line: extract them first, then blank
+    # them so the line scanner never sees their content as script.
+    masked_text = _extract_triple_strings(text, emitter, result, relpath)
+
     python_stack: list[int] = []
     translate_stack: list[dict] = []
+    screen_stack: list[int] = []
 
-    for lineno, raw_line in enumerate(text.splitlines(), start=1):
+    for lineno, raw_line in enumerate(masked_text.splitlines(), start=1):
         line = raw_line.rstrip("\r\n")
         if not line.strip():
             continue
@@ -238,6 +612,8 @@ def scan_text(text: str, relpath: str = "<memory>") -> ScanResult:
             python_stack.pop()
         while translate_stack and indent <= translate_stack[-1]["indent"]:
             translate_stack.pop()
+        while screen_stack and indent <= screen_stack[-1]:
+            screen_stack.pop()
 
         stripped = strip_comment(stripped_full).strip()
         if not stripped:
@@ -287,6 +663,31 @@ def scan_text(text: str, relpath: str = "<memory>") -> ScanResult:
                         )
             continue
 
+        # --- screen definitions and literal screen text ------------------
+        if _SCREEN_OPEN_RE.match(stripped):
+            screen_stack.append(indent)
+            continue
+
+        if screen_stack:
+            screen_match = _SCREEN_RE.match(stripped)
+            if screen_match:
+                _, literal, tail = screen_match.groups()
+                if (
+                    not _SUBSTITUTE_FALSE_RE.search(tail)
+                    and _static_screen_expression(tail)
+                    and not strings.is_raw_literal(literal)
+                ):
+                    source = strings.parse_literal(literal)
+                    if _has_translatable_prose(source):
+                        emitter.add(
+                            kind=KIND_SCREEN,
+                            line=lineno,
+                            literal=literal,
+                            source=source,
+                        )
+                _scan_python_calls(emitter, tail, lineno, result)
+                continue
+
         # --- menu choices ------------------------------------------------
         menu_match = _MENU_RE.match(stripped)
         if menu_match:
@@ -321,22 +722,29 @@ def scan_text(text: str, relpath: str = "<memory>") -> ScanResult:
                     speaker=candidate_speaker,
                     identifier=identifier,
                 )
-        else:
-            bare_match = _SAY_BARE_RE.match(stripped)
-            if bare_match:
-                literal, tail = bare_match.groups()
-                if _valid_tail(tail) and not strings.is_raw_literal(literal):
-                    emitter.add(
-                        kind=KIND_SAY,
-                        line=lineno,
-                        literal=literal,
-                        source=strings.parse_literal(literal),
-                    )
+            _scan_python_calls(emitter, tail, lineno, result)
+            continue
 
-        # --- _("...") anywhere on a statement line ------------------------
+        bare_match = _SAY_BARE_RE.match(stripped)
+        if bare_match:
+            literal, tail = bare_match.groups()
+            if _valid_tail(tail) and not strings.is_raw_literal(literal):
+                emitter.add(
+                    kind=KIND_SAY,
+                    line=lineno,
+                    literal=literal,
+                    source=strings.parse_literal(literal),
+                )
+            _scan_python_calls(emitter, tail, lineno, result)
+            continue
+
+        # --- _("...") anywhere else on a statement line -------------------
         _scan_python_calls(emitter, stripped, lineno, result)
 
-    result.units = emitter.units
+    # Stable sort: the triple pre-pass emits monologue units before the line
+    # scanner, so sort by line only and let emission order break ties.  This
+    # keeps multi-paragraph monologues in source order even past 9 paragraphs.
+    result.units = sorted(emitter.units, key=lambda unit: unit.line)
     return result
 
 
@@ -390,5 +798,5 @@ def scan_tree(root: str | os.PathLike[str], *, include_tl: bool = False) -> Scan
             else:
                 combined.files += 1
 
-    combined.units.sort(key=lambda unit: (unit.file, unit.line, unit.id))
+    combined.units.sort(key=lambda unit: (unit.file, unit.line))
     return combined
