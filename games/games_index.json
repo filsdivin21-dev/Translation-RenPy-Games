@@ -6,7 +6,7 @@
     "renpy_pipeline_applicable": true,
     "units": 9817,
     "french_present": true,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "02-Astreon",
@@ -15,7 +15,7 @@
     "renpy_pipeline_applicable": true,
     "units": 22102,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "03-ClownSquad",
@@ -24,7 +24,7 @@
     "renpy_pipeline_applicable": true,
     "units": 5964,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "04-F60Collection",
@@ -33,7 +33,7 @@
     "renpy_pipeline_applicable": true,
     "units": 5524,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "05-LensLust",
@@ -42,7 +42,7 @@
     "renpy_pipeline_applicable": true,
     "units": 3454,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "06-Leviathan",
@@ -51,7 +51,7 @@
     "renpy_pipeline_applicable": true,
     "units": 4512,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "07-UnspokenWords",
@@ -60,7 +60,7 @@
     "renpy_pipeline_applicable": true,
     "units": 906,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "08-BoundByBlood",
@@ -69,7 +69,7 @@
     "renpy_pipeline_applicable": true,
     "units": 1317,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "09-CorrectionalChurch",
@@ -78,7 +78,7 @@
     "renpy_pipeline_applicable": true,
     "units": 3656,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "10-Crossrealm",
@@ -87,7 +87,7 @@
     "renpy_pipeline_applicable": true,
     "units": 12233,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "11-Dawnfall",
@@ -96,7 +96,7 @@
     "renpy_pipeline_applicable": true,
     "units": 2147,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "12-EdenCh6Part1",
@@ -105,7 +105,7 @@
     "renpy_pipeline_applicable": true,
     "units": 208,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "13-FindingMia",
@@ -114,7 +114,7 @@
     "renpy_pipeline_applicable": true,
     "units": 6153,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "14-Mayfly",
@@ -123,7 +123,7 @@
     "renpy_pipeline_applicable": true,
     "units": 6739,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "15-NewHorizon",
@@ -132,7 +132,7 @@
     "renpy_pipeline_applicable": true,
     "units": 20191,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "16-ORIGIN",
@@ -141,7 +141,7 @@
     "renpy_pipeline_applicable": true,
     "units": 1930,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "17-Phoenixes",
@@ -150,7 +150,7 @@
     "renpy_pipeline_applicable": false,
     "units": null,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "18-Sicae",
@@ -159,7 +159,7 @@
     "renpy_pipeline_applicable": true,
     "units": 14322,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "19-TheDarknessWithin",
@@ -168,7 +168,7 @@
     "renpy_pipeline_applicable": true,
     "units": 2736,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "20-UnderYourSpell",
@@ -177,7 +177,7 @@
     "renpy_pipeline_applicable": true,
     "units": 12481,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   },
   {
     "id": "21-VANIAR",
@@ -186,6 +186,6 @@
     "renpy_pipeline_applicable": true,
     "units": 4007,
     "french_present": false,
-    "rights_status": "unknown - authorization to obtain before any publication"
+    "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json"
   }
 ]

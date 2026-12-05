@@ -41,10 +41,26 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/14-Mayfly",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "JasonTon",
+    "publisher": "JasonTon",
+    "official_site": "https://jasonton.itch.io/mayfly",
+    "distribution_pages": [
+      "https://jasonton.itch.io/mayfly",
+      "https://mayfly.vip",
+      "https://mayfly.icu"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://jasonton.itch.io/mayfly",
+      "https://mayfly.vip"
+    ]
+  }
 }

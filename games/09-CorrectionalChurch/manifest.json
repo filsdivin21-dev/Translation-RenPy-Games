@@ -39,10 +39,24 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/09-CorrectionalChurch",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "Chibisstudio",
+    "publisher": "Chibisstudio",
+    "official_site": "https://chibisstudio.itch.io/correctional-church",
+    "distribution_pages": [
+      "https://chibisstudio.itch.io/correctional-church"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://chibisstudio.itch.io/correctional-church",
+      "https://chibisstudio.itch.io/correctional-church/devlog"
+    ]
+  }
 }

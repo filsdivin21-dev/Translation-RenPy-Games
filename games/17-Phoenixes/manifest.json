@@ -19,7 +19,22 @@
   "scan": {
     "skipped": "non-renpy engine"
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/17-Phoenixes",
-  "notes": []
+  "notes": [],
+  "rights_audit": {
+    "developer": "NoMeme (NoMeme3D)",
+    "publisher": "NoMeme",
+    "official_site": "https://nomeme.itch.io/phoenixes",
+    "distribution_pages": [
+      "https://nomeme.itch.io/phoenixes",
+      "https://www.patreon.com/NoMeme"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://nomeme.itch.io/phoenixes",
+      "https://phoenixes.club"
+    ]
+  }
 }

@@ -33,10 +33,23 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/13-FindingMia",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "Nina Hanau (University of Europe for Applied Sciences Berlin)",
+    "publisher": "Nina Hanau",
+    "official_site": "https://ninjaz1986.itch.io/finding-mia",
+    "distribution_pages": [
+      "https://ninjaz1986.itch.io/finding-mia"
+    ],
+    "license": "No explicit license/TOS found (academic project).",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://ninjaz1986.itch.io/finding-mia"
+    ]
+  }
 }

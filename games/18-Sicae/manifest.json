@@ -33,10 +33,25 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/18-Sicae",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "NiiChan",
+    "publisher": "NiiChan",
+    "official_site": "https://niichan029.itch.io/sicae",
+    "distribution_pages": [
+      "https://niichan029.itch.io/sicae",
+      "https://www.patreon.com/NiiChan029"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://niichan029.itch.io/sicae",
+      "https://sicae.cc"
+    ]
+  }
 }

@@ -1,0 +1,421 @@
+{
+  "01-Artifice": {
+    "title": "Artifice",
+    "developer": "Duve (Duve Studio)",
+    "publisher": "Duve",
+    "official_site": "https://duve-dev.itch.io/artifice",
+    "distribution_pages": [
+      "https://duve-dev.itch.io/artifice",
+      "https://www.patreon.com/duve (via devlog links)"
+    ],
+    "license": "No explicit license/TOS found. Developer explicitly invites translators: \"If you'd like to help translate the game into other languages, I'd gladly welcome your help.\"",
+    "modification_translation": "Translation invited by developer; no written authorization for storage/redistribution of proprietary scripts found.",
+    "redistribution": "Not stated. No redistribution permission found.",
+    "storage_sharing_restrictions": "No explicit restriction published, but no authorization to store/share proprietary scripts either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://duve-dev.itch.io/artifice",
+      "https://duve-dev.itch.io/artifice/devlog/1537179/artifice-01-public-release",
+      "https://duve-dev.itch.io/artifice/devlog/975380/artifice-prologue-out"
+    ],
+    "notes": "Translation explicitly invited; storage of scripts in a private repo still requires written confirmation from Duve."
+  },
+  "02-Astreon": {
+    "title": "Astreon",
+    "developer": "NoGlory",
+    "publisher": "NoGlory",
+    "official_site": "https://noglory.itch.io/astreon",
+    "distribution_pages": [
+      "https://noglory.itch.io/astreon",
+      "https://www.patreon.com/NoGloryx",
+      "https://subscribestar.adult/Astreon"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://noglory.itch.io/astreon",
+      "https://noglory.itch.io/astreon/devlog",
+      "https://www.patreon.com/NoGloryx"
+    ],
+    "notes": "Same developer as Clown Squad (NoGlory)."
+  },
+  "03-ClownSquad": {
+    "title": "Clown Squad",
+    "developer": "NoGlory",
+    "publisher": "NoGlory",
+    "official_site": "https://noglory.itch.io/clown-squad",
+    "distribution_pages": [
+      "https://noglory.itch.io/clown-squad",
+      "https://www.patreon.com/NoGloryx"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://noglory.itch.io/clown-squad",
+      "https://noglory.itch.io/clown-squad/devlog"
+    ],
+    "notes": ""
+  },
+  "04-F60Collection": {
+    "title": "F60 Collection",
+    "developer": "BezdarGames",
+    "publisher": "BezdarGames",
+    "official_site": "https://bezdargames.itch.io/arkanamesis",
+    "distribution_pages": [
+      "https://bezdargames.itch.io/arkanamesis (devlog introducing F60 Collection)",
+      "https://itch.io/post/17916205"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://bezdargames.itch.io/arkanamesis/devlog/1577395/big-news-project-rebirth-introducing-f60-collection-",
+      "https://itch.io/post/17916205"
+    ],
+    "notes": "F60 Collection introduced via ARKANAMESIS devlog by BezdarGames."
+  },
+  "05-LensLust": {
+    "title": "Lens Lust",
+    "developer": "Dreamveil",
+    "publisher": "Dreamveil",
+    "official_site": "https://dreamveil.itch.io/lenslust",
+    "distribution_pages": [
+      "https://dreamveil.itch.io/lenslust",
+      "https://www.patreon.com/dreamveil"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://dreamveil.itch.io/lenslust/devlog",
+      "https://www.patreon.com/dreamveil/posts/lens-lust-0-1-144206153"
+    ],
+    "notes": ""
+  },
+  "06-Leviathan": {
+    "title": "Leviathan",
+    "developer": "Mr. Ovis",
+    "publisher": "Mr. Ovis / Maru",
+    "official_site": "https://mr-ovis.itch.io/leviathan",
+    "distribution_pages": [
+      "https://mr-ovis.itch.io/leviathan",
+      "https://www.patreon.com/c/LeviathanVN",
+      "https://subscribestar.adult/leviathan_vn"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://mr-ovis.itch.io/leviathan",
+      "https://vndb.org/v55811"
+    ],
+    "notes": ""
+  },
+  "07-UnspokenWords": {
+    "title": "Unspoken Words",
+    "developer": "Patrican (Patrican Games)",
+    "publisher": "Patrican",
+    "official_site": "https://www.patreon.com/Patrican",
+    "distribution_pages": [
+      "https://www.patreon.com/Patrican"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://www.patreon.com/Patrican",
+      "https://www.patreon.com/Patrican/posts/welcome-to-words-134281250"
+    ],
+    "notes": "Existing French translations must not be modified (project rule)."
+  },
+  "08-BoundByBlood": {
+    "title": "Bound by Blood",
+    "developer": "PerssonTM",
+    "publisher": "PerssonTM",
+    "official_site": "https://perssontm.itch.io/bound-by-blood",
+    "distribution_pages": [
+      "https://perssontm.itch.io/bound-by-blood",
+      "https://www.patreon.com/perssontm"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://perssontm.itch.io/bound-by-blood",
+      "https://perssontm.itch.io/bound-by-blood/devlog/1556413/bound-by-blood-prologue-release"
+    ],
+    "notes": ""
+  },
+  "09-CorrectionalChurch": {
+    "title": "Correctional Church",
+    "developer": "Chibisstudio",
+    "publisher": "Chibisstudio",
+    "official_site": "https://chibisstudio.itch.io/correctional-church",
+    "distribution_pages": [
+      "https://chibisstudio.itch.io/correctional-church"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://chibisstudio.itch.io/correctional-church",
+      "https://chibisstudio.itch.io/correctional-church/devlog"
+    ],
+    "notes": ""
+  },
+  "10-Crossrealm": {
+    "title": "Cross Realms",
+    "developer": "DuskDuck",
+    "publisher": "DuskDuck (with Shan You Mu Xi Karadras)",
+    "official_site": "https://duskduck.itch.io/cross-realms",
+    "distribution_pages": [
+      "https://duskduck.itch.io/cross-realms",
+      "https://www.patreon.com/DuskDuck"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://duskduck.itch.io/cross-realms",
+      "https://vndb.org/v49745"
+    ],
+    "notes": ""
+  },
+  "11-Dawnfall": {
+    "title": "Dawnfall",
+    "developer": "Zebual",
+    "publisher": "Zebual",
+    "official_site": "https://zebual.itch.io/dawnfall",
+    "distribution_pages": [
+      "https://zebual.itch.io/dawnfall",
+      "https://www.patreon.com/c/Zebual"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://zebual.itch.io/dawnfall",
+      "https://zebual.itch.io/dawnfall/devlog/1003916/-chinese-translation"
+    ],
+    "notes": "Chinese translation exists (community translator Yux)."
+  },
+  "12-EdenCh6Part1": {
+    "title": "Eden (Downloader)",
+    "developer": "FnBProductions",
+    "publisher": "FnBProductions",
+    "official_site": "https://fnbproductions.itch.io/eden",
+    "distribution_pages": [
+      "https://fnbproductions.itch.io/eden"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://fnbproductions.itch.io/eden",
+      "https://fnbproductions.itch.io/eden/devlog/1008411/celebrating-10k-a-small-update-on-development"
+    ],
+    "notes": "APK is a downloader; game content is not embedded."
+  },
+  "13-FindingMia": {
+    "title": "Finding Mia",
+    "developer": "Nina Hanau (University of Europe for Applied Sciences Berlin)",
+    "publisher": "Nina Hanau",
+    "official_site": "https://ninjaz1986.itch.io/finding-mia",
+    "distribution_pages": [
+      "https://ninjaz1986.itch.io/finding-mia"
+    ],
+    "license": "No explicit license/TOS found (academic project).",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://ninjaz1986.itch.io/finding-mia"
+    ],
+    "notes": "University project (\"Games A Week\")."
+  },
+  "14-Mayfly": {
+    "title": "Mayfly",
+    "developer": "JasonTon",
+    "publisher": "JasonTon",
+    "official_site": "https://jasonton.itch.io/mayfly",
+    "distribution_pages": [
+      "https://jasonton.itch.io/mayfly",
+      "https://mayfly.vip",
+      "https://mayfly.icu"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://jasonton.itch.io/mayfly",
+      "https://mayfly.vip"
+    ],
+    "notes": "Official Chinese site mayfly.vip."
+  },
+  "15-NewHorizon": {
+    "title": "New Horizon",
+    "developer": "KawaiiSukebe (KS)",
+    "publisher": "KawaiiSukebe",
+    "official_site": "https://kawaiisukebe.itch.io/newhorizon",
+    "distribution_pages": [
+      "https://kawaiisukebe.itch.io/newhorizon",
+      "https://www.patreon.com/KawaiiSukebe"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://kawaiisukebe.itch.io/newhorizon",
+      "https://www.patreon.com/cw/KawaiiSukebe"
+    ],
+    "notes": ""
+  },
+  "16-ORIGIN": {
+    "title": "ORIGIN",
+    "developer": "GeziOne",
+    "publisher": "GeziOne",
+    "official_site": "https://gezione.itch.io/origin",
+    "distribution_pages": [
+      "https://gezione.itch.io/origin",
+      "https://www.patreon.com/GeziOne"
+    ],
+    "license": "No explicit license/TOS found. Developer states only Chinese version available and welcomes translators.",
+    "modification_translation": "Translation explicitly invited by developer.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://gezione.itch.io/origin",
+      "https://www.patreon.com/GeziOne/posts/origin-out-now-163763595"
+    ],
+    "notes": "Developer based in mainland China; translation help welcomed."
+  },
+  "17-Phoenixes": {
+    "title": "Phoenixes",
+    "developer": "NoMeme (NoMeme3D)",
+    "publisher": "NoMeme",
+    "official_site": "https://nomeme.itch.io/phoenixes",
+    "distribution_pages": [
+      "https://nomeme.itch.io/phoenixes",
+      "https://www.patreon.com/NoMeme"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://nomeme.itch.io/phoenixes",
+      "https://phoenixes.club"
+    ],
+    "notes": "Engine: Godot (not Ren'Py); renpy pipeline not applicable."
+  },
+  "18-Sicae": {
+    "title": "Sicae",
+    "developer": "NiiChan",
+    "publisher": "NiiChan",
+    "official_site": "https://niichan029.itch.io/sicae",
+    "distribution_pages": [
+      "https://niichan029.itch.io/sicae",
+      "https://www.patreon.com/NiiChan029"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://niichan029.itch.io/sicae",
+      "https://sicae.cc"
+    ],
+    "notes": ""
+  },
+  "19-TheDarknessWithin": {
+    "title": "The Darkness Within",
+    "developer": "MisheruMaxis",
+    "publisher": "MisheruMaxis",
+    "official_site": "https://misherumaxis.itch.io/the-darkness-within",
+    "distribution_pages": [
+      "https://misherumaxis.itch.io/the-darkness-within",
+      "https://www.patreon.com/misherumaxis"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://misherumaxis.itch.io/the-darkness-within",
+      "https://misherumaxis.itch.io/the-darkness-within/devlog"
+    ],
+    "notes": ""
+  },
+  "20-UnderYourSpell": {
+    "title": "Under Your Spell",
+    "developer": "Shady Characters",
+    "publisher": "Shady Characters",
+    "official_site": "https://shady-characters.itch.io/under-your-spell",
+    "distribution_pages": [
+      "https://shady-characters.itch.io/under-your-spell",
+      "https://store.steampowered.com/app/4255770/Under_Your_Spell"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found. Developer accepts volunteer translators via Discord.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://shady-characters.itch.io/under-your-spell",
+      "https://vndb.org/v54781"
+    ],
+    "notes": "Steam release planned for 2027."
+  },
+  "21-VANIAR": {
+    "title": "Vaniar",
+    "developer": "UAB Productions (UAB Prods)",
+    "publisher": "UAB Productions",
+    "official_site": "https://uabprods.itch.io/vaniar",
+    "distribution_pages": [
+      "https://uabprods.itch.io/vaniar"
+    ],
+    "license": "No explicit license/TOS found.",
+    "modification_translation": "No explicit permission found.",
+    "redistribution": "Not stated.",
+    "storage_sharing_restrictions": "No explicit restriction published; no authorization either.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://uabprods.itch.io/vaniar",
+      "https://vndb.org/v58620"
+    ],
+    "notes": ""
+  }
+}

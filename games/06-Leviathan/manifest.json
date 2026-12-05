@@ -39,10 +39,26 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/06-Leviathan",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "Mr. Ovis",
+    "publisher": "Mr. Ovis / Maru",
+    "official_site": "https://mr-ovis.itch.io/leviathan",
+    "distribution_pages": [
+      "https://mr-ovis.itch.io/leviathan",
+      "https://www.patreon.com/c/LeviathanVN",
+      "https://subscribestar.adult/leviathan_vn"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://mr-ovis.itch.io/leviathan",
+      "https://vndb.org/v55811"
+    ]
+  }
 }

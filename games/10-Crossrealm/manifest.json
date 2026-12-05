@@ -35,10 +35,25 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/10-Crossrealm",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "DuskDuck",
+    "publisher": "DuskDuck (with Shan You Mu Xi Karadras)",
+    "official_site": "https://duskduck.itch.io/cross-realms",
+    "distribution_pages": [
+      "https://duskduck.itch.io/cross-realms",
+      "https://www.patreon.com/DuskDuck"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://duskduck.itch.io/cross-realms",
+      "https://vndb.org/v49745"
+    ]
+  }
 }

@@ -41,7 +41,23 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/01-Artifice",
-  "notes": []
+  "notes": [],
+  "rights_audit": {
+    "developer": "Duve (Duve Studio)",
+    "publisher": "Duve",
+    "official_site": "https://duve-dev.itch.io/artifice",
+    "distribution_pages": [
+      "https://duve-dev.itch.io/artifice",
+      "https://www.patreon.com/duve (via devlog links)"
+    ],
+    "license": "No explicit license/TOS found. Developer explicitly invites translators: \"If you'd like to help translate the game into other languages, I'd gladly welcome your help.\"",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://duve-dev.itch.io/artifice",
+      "https://duve-dev.itch.io/artifice/devlog/1537179/artifice-01-public-release",
+      "https://duve-dev.itch.io/artifice/devlog/975380/artifice-prologue-out"
+    ]
+  }
 }

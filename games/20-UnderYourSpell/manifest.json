@@ -44,10 +44,25 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/20-UnderYourSpell",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "Shady Characters",
+    "publisher": "Shady Characters",
+    "official_site": "https://shady-characters.itch.io/under-your-spell",
+    "distribution_pages": [
+      "https://shady-characters.itch.io/under-your-spell",
+      "https://store.steampowered.com/app/4255770/Under_Your_Spell"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://shady-characters.itch.io/under-your-spell",
+      "https://vndb.org/v54781"
+    ]
+  }
 }

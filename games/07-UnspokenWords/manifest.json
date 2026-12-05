@@ -37,10 +37,24 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/07-UnspokenWords",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "Patrican (Patrican Games)",
+    "publisher": "Patrican",
+    "official_site": "https://www.patreon.com/Patrican",
+    "distribution_pages": [
+      "https://www.patreon.com/Patrican"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://www.patreon.com/Patrican",
+      "https://www.patreon.com/Patrican/posts/welcome-to-words-134281250"
+    ]
+  }
 }

@@ -41,10 +41,25 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/15-NewHorizon",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "KawaiiSukebe (KS)",
+    "publisher": "KawaiiSukebe",
+    "official_site": "https://kawaiisukebe.itch.io/newhorizon",
+    "distribution_pages": [
+      "https://kawaiisukebe.itch.io/newhorizon",
+      "https://www.patreon.com/KawaiiSukebe"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://kawaiisukebe.itch.io/newhorizon",
+      "https://www.patreon.com/cw/KawaiiSukebe"
+    ]
+  }
 }

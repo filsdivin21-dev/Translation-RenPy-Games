@@ -32,12 +32,26 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/12-EdenCh6Part1",
   "notes": [
     "APK downloader : le contenu du jeu n'est pas embarqué.",
     "Aucune traduction française déjà présente.",
     "APK downloader : le contenu du jeu n'est pas embarqué.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "FnBProductions",
+    "publisher": "FnBProductions",
+    "official_site": "https://fnbproductions.itch.io/eden",
+    "distribution_pages": [
+      "https://fnbproductions.itch.io/eden"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://fnbproductions.itch.io/eden",
+      "https://fnbproductions.itch.io/eden/devlog/1008411/celebrating-10k-a-small-update-on-development"
+    ]
+  }
 }

@@ -37,10 +37,27 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/02-Astreon",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "NoGlory",
+    "publisher": "NoGlory",
+    "official_site": "https://noglory.itch.io/astreon",
+    "distribution_pages": [
+      "https://noglory.itch.io/astreon",
+      "https://www.patreon.com/NoGloryx",
+      "https://subscribestar.adult/Astreon"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://noglory.itch.io/astreon",
+      "https://noglory.itch.io/astreon/devlog",
+      "https://www.patreon.com/NoGloryx"
+    ]
+  }
 }

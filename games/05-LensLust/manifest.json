@@ -33,10 +33,25 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/05-LensLust",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "Dreamveil",
+    "publisher": "Dreamveil",
+    "official_site": "https://dreamveil.itch.io/lenslust",
+    "distribution_pages": [
+      "https://dreamveil.itch.io/lenslust",
+      "https://www.patreon.com/dreamveil"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://dreamveil.itch.io/lenslust/devlog",
+      "https://www.patreon.com/dreamveil/posts/lens-lust-0-1-144206153"
+    ]
+  }
 }

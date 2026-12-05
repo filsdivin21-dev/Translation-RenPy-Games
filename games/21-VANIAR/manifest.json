@@ -33,10 +33,24 @@
     "problem_count": 0,
     "problems_sample": []
   },
-  "rights_status": "unknown - authorization to obtain before any publication",
+  "rights_status": "AUTORISATION NECESSAIRE - voir games/rights_audit.json",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/21-VANIAR",
   "notes": [
     "Aucune traduction française déjà présente.",
     "Aucune traduction française déjà présente."
-  ]
+  ],
+  "rights_audit": {
+    "developer": "UAB Productions (UAB Prods)",
+    "publisher": "UAB Productions",
+    "official_site": "https://uabprods.itch.io/vaniar",
+    "distribution_pages": [
+      "https://uabprods.itch.io/vaniar"
+    ],
+    "license": "No explicit license/TOS found.",
+    "status": "AUTORISATION NECESSAIRE",
+    "sources": [
+      "https://uabprods.itch.io/vaniar",
+      "https://vndb.org/v58620"
+    ]
+  }
 }
