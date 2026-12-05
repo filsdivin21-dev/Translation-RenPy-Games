@@ -155,3 +155,57 @@ def test_scan_text_handles_comments_and_escaped_quotes() -> None:
     result = scan.scan_text(text, "script.rpy")
 
     assert _sources(result) == ['A "quoted" line']
+
+
+# ---------------------------------------------------------------------------
+# Phase 2: screen strings, monologues, multiline (Priority 4)
+# ---------------------------------------------------------------------------
+
+
+def test_scan_extracts_screen_text_without_underscore() -> None:
+    text = 'screen hello:\n    text "Hello World"\n'
+    result = scan.scan_text(text, "screens.rpy")
+    assert any(unit.kind == scan.KIND_SCREEN for unit in result.units)
+    screen_unit = next(u for u in result.units if u.kind == scan.KIND_SCREEN)
+    assert screen_unit.source == "Hello World"
+
+
+def test_scan_extracts_triple_quoted_monologue() -> None:
+    text = 'label start:\n    e """Hello\nWorld"""\n'
+    result = scan.scan_text(text, "script.rpy")
+    assert any(unit.kind == scan.KIND_MONOLOGUE for unit in result.units)
+    mono = [u for u in result.units if u.kind == scan.KIND_MONOLOGUE]
+    assert len(mono) >= 1
+    assert "Hello" in mono[0].source
+
+
+def test_scan_multiline_screen_string() -> None:
+    text = 'screen info:\n    text "Line one\\nLine two"\n'
+    result = scan.scan_text(text, "screens.rpy")
+    screen_units = [u for u in result.units if u.kind == scan.KIND_SCREEN]
+    assert len(screen_units) == 1
+    assert "Line one" in screen_units[0].source
+
+
+def test_scan_rejects_short_screen_interpolation_only() -> None:
+    """Screen text with only interpolation and <2 letters is not translatable."""
+    text = 'screen hud:\n    text "[x]"\n'
+    result = scan.scan_text(text, "screens.rpy")
+    assert all(u.kind != scan.KIND_SCREEN for u in result.units)
+
+
+def test_scan_single_quote_and_backtick_literals() -> None:
+    text = "label start:\n    e 'Single quoted'\n    e `Backtick quoted`\n"
+    result = scan.scan_text(text, "script.rpy")
+    sources = _sources(result)
+    assert "Single quoted" in sources
+    assert "Backtick quoted" in sources
+
+
+def test_scan_r_prefix_raw_literal_skipped() -> None:
+    """Raw string literals (r\"...\") are skipped as non-translatable."""
+    text = 'label start:\n    e r"raw \\n string"\n'
+    result = scan.scan_text(text, "script.rpy")
+    # Raw literals should not produce say units
+    say_units = [u for u in result.units if u.kind == scan.KIND_SAY]
+    assert len(say_units) == 0
