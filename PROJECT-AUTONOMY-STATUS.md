@@ -64,10 +64,10 @@ and creation procedure documented. No private repo created yet (no gh/token).
 
 ## Next concrete action
 
-- Permission request drafted for Artifice (Duve) in
-  docs/permission_requests/01-Artifice.md (status: DRAFT, not sent).
-- Reusable template: docs/permission_requests/TEMPLATE.md.
-- No authorization received yet for any game.
-- Send the request via Duve's preferred channel, then await written reply.
+- Phase 12 complete: 21 personalized DRAFT authorization requests prepared in
+  docs/permission_requests/ (01..21), plus CONTACT_TRACKER.md and TEMPLATE.md.
+- Owner sends requests via developers' preferred channels; record responses.
+- No authorization received yet for any game; all legal statuses remain
+  AUTORISATION NECESSAIRE.
 - Meanwhile, parallelizable work: prepare generic skip configs and pilot
   scaffolding for Artifice (no proprietary content).
