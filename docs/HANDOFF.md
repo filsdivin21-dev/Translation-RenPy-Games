@@ -1,5 +1,37 @@
 # Handoff
 
+## State at the end of phase 5
+
+* Branch: `feat/renpy-pipeline-phase5` (from `feat/renpy-pipeline-phase4`).
+* A **working SDK** exists: Ren'Py **8.5.1** (the game's real version,
+  `script_version.txt` = `(8, 5, 1)`) at
+  `C:/Users/Administrateur/Desktop/rnpy-sdk-8.5.1-isolated/renpy-8.5.1-sdk`
+  (official zip, SHA-256 `2a465844…4cfef7`, `unzip -t` clean). The broken 8.5.3
+  copy under `Project Translator Py3` is untouched.
+* The game runs: assets were re-extracted read-only from the APK and the project
+  rebuilt in `out/phase5_validation/{baseline,french}/`. Dialogue and the quick
+  menu are in French on screen; menu *choices* are not (see below).
+* Two phase 4 defects found by the real lint and fixed in the pipeline:
+  duplicate `strings` definitions across files (7 uncaught exceptions at start-up)
+  and 11 orphan menu `translate` blocks. Menus are `strings`, not identifiers.
+  Delivery is now 481 blocks + 229 string entries; **no French text changed**.
+* Lint: French tree identical to the no-French baseline (0 errors,
+  2 pre-existing warnings); 481/481 identifiers match the engine's catalogue.
+* Tests: `142 passed, 2 skipped` (one regression test added).
+* Report: `reports/PHASE5_REPORT.md`.
+* Open: menu choices need `config.say_menu_text_filter =
+  renpy.translate_string` to appear in French (verified working on a copy, not
+  shipped because it changes runtime behaviour for every language).
+* Android build is **not** ready: no RAPT/RENIOS, no Android SDK/NDK/gradle, no
+  project keystore. See `reports/PHASE5_REPORT.md` §8.
+
+Reproduce the engine check (SDK path above, project in `out/phase5_validation/french`):
+
+```bash
+cd C:/Users/Administrateur/Desktop/rnpy-sdk-8.5.1-isolated/renpy-8.5.1-sdk
+./lib/py3-windows-x86_64/python.exe renpy.py <projet> lint
+```
+
 ## State at the end of phase 4
 
 * Branch: `feat/renpy-pipeline-phase4` (from `feat/renpy-pipeline-phase2`).
@@ -93,19 +125,20 @@ intermediate files.
 * Git credentials for `filsdivin21-dev` are in the Windows Credential Manager;
   the GitHub CLI (`gh`) is not installed.  `git ls-remote` works.
 
-## What remains (phase 5 candidates)
+## What remains (phase 6 candidates)
 
-1. Run `tests/test_sdk_lint.py` with a clean Ren'Py SDK and record the result;
-   run the game once to check line wrapping, fonts and scene flow.
-2. Verify menu-choice identifiers: the shipped Chinese catalogue contains no
-   menu block, so the 11 `episode1_*` blocks of the pilot are unconfirmed.
-3. Translate the 626 engine `common` strings (`tl/chinese/common.rpy` shows the
-   source list) so the built-in menus are French too.
+1. Decide whether to ship `config.say_menu_text_filter = renpy.translate_string`
+   so menu choices are French (tested on a copy; it affects every language).
+2. Run `tests/test_sdk_lint.py` with `RENPY_SDK` pointing at the 8.5.1 tree and
+   record it in the test suite instead of skipping.
+3. Translate the engine `common` strings (532 in the generated catalogue across
+   `tl/<lang>/common.rpy`) so built-in menus are French too.
 4. Validate on the remaining 20 games (outside the repository) and publish
    aggregate metrics only — never game text.
 5. Build a thin translation-provider interface (the pipeline deliberately stops
    at "texts in / translations out").
-6. Rebuild/sign APKs stays out of scope until the rights question is settled.
+6. Android: install RAPT + RENIOS + cmdline-tools/NDK, then a **debug** APK.
+   Signing with the production key stays out of scope (no key on this machine).
 
 ## Conventions to preserve
 

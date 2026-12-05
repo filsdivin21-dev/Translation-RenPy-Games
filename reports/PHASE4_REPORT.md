@@ -6,6 +6,23 @@
 **Périmètre :** un seul jeu (`07-UnspokenWords`). Aucun APK modifié, aucun
 contenu de jeu commité, aucune PR fusionnée.
 
+> **Correctifs apportés en Phase 5** (voir `reports/PHASE5_REPORT.md`). Le lint du
+> vrai moteur (Ren'Py 8.5.1, la version réelle du jeu) a été obtenu et a invalidé
+> deux points de ce rapport :
+>
+> 1. **492 blocs = 481 répliques + 11 menus est faux.** Le moteur ne crée aucun
+>    identifiant pour ce jeu : ses menus se traduisent par des entrées `strings`,
+>    pas par des blocs `translate <lang> <id>`. Les 11 blocs `episode1_*` étaient
+>    orphelins. Corrigé (`nativegen` + `build_french.py`) : **481 blocs + 229
+>    entrées `strings`**, aucun texte français modifié.
+> 2. **Sept chaînes étaient définies dans deux fichiers** (`History`, `Save Game`,
+>    `Load Game`, `Credits`, `Gallery`, `CLOSE`, `Settings`) : le moteur levait une
+>    exception au démarrage. Corrigé par déduplication inter-fichiers.
+>
+> Après correction, le lint de l'arbre français est identique à celui de l'arbre
+> sans français (0 erreur, 2 avertissements préexistants) et 481/481 identifiants
+> sont confirmés par le catalogue généré par le moteur.
+
 ---
 
 ## 1. État des branches au démarrage (vérifié)
@@ -207,6 +224,11 @@ supprimé). Aucune modification permanente n'a été laissée sur le poste.
 
 **Aucune exécution du jeu n'a donc été effectuée** : le rendu en jeu (polices,
 retour à la ligne, enchaînement des scènes) reste **non vérifié**.
+
+> **Levée en Phase 5** : avec le SDK officiel **8.5.1** (la version réelle du jeu,
+> `script_version.txt` = `(8, 5, 1)`), le lint moteur fonctionne et le jeu a été
+> lancé pour de vrai (dialogues et interface en français constatés). Voir
+> `reports/PHASE5_REPORT.md` §4 et §6.
 
 ---
 

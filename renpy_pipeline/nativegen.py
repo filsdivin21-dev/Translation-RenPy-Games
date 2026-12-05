@@ -8,8 +8,11 @@ real ``translate`` blocks (not only ``translate ... strings:`` entries).
 The algorithm, taken from ``renpy/translation/__init__.py`` (Ren'Py 8.5.3,
 ``Restructurer.create_translate`` and ``encode_say_string``):
 
-* the statements handled here are ``ast.Say`` statements (dialogue lines and
-  menu choice captions);
+* the statements handled here are ``ast.Say`` statements (dialogue lines);
+  menu captions and menu choice labels are **not** ``translate`` blocks: a
+  real ``renpy translate`` run turns them into ``strings`` entries (verified on
+  the SDK's ``the_question``: its menus produce ``old``/``new`` pairs in the
+  ``strings`` block, never an identifier), so they go through ``generate``;
 * one translation block is written per statement: on Ren'Py 8.5.3 every one of
   the 481 identifiers generated for the pilot game is the digest of a single
   statement, including runs of consecutive say lines;
@@ -33,7 +36,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import generate
-from .scan import KIND_MENU, KIND_SAY, Unit
+from .scan import KIND_SAY, Unit
 
 _LABEL_RE = re.compile(r"^label\s+([A-Za-z_][\w.]*)")
 _TOP_LEVEL_RE = re.compile(r"^([A-Za-z_]\w*)\b")
@@ -161,7 +164,7 @@ def dialogue_units(
     """
     by_file: dict[str, list[Unit]] = {}
     for unit in units:
-        if unit.kind not in (KIND_SAY, KIND_MENU):
+        if unit.kind != KIND_SAY:
             continue
         by_file.setdefault(unit.file, []).append(unit)
 
@@ -178,10 +181,9 @@ def dialogue_units(
         selected: list[tuple[Unit, str | None, str | None]] = []
         for unit in file_units:
             label, top = context.get(unit.line, (None, None))
-            if unit.kind == KIND_SAY and top != _LABEL:
+            if top != _LABEL:
                 continue
-            clause = with_clause(lines, unit.line) if unit.kind == KIND_SAY else None
-            selected.append((unit, label, clause))
+            selected.append((unit, label, with_clause(lines, unit.line)))
 
         selected.sort(key=lambda item: item[0].line)
 

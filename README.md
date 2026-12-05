@@ -13,11 +13,14 @@ native `tl/` generation).  Phase 2 hardens it for **direct AI translation**:
 masking is optional, and unmasked translations are still checked for tags,
 interpolations, escapes and structure.  Phase 4 adds `native-build`, which
 recomputes the identifiers Ren'Py itself generates, so a decompiled game can
-receive real `translate <language> <identifier>:` blocks without an SDK.  It
-has no runtime dependency: Python 3.10+ and the standard library are enough.
+receive real `translate <language> <identifier>:` blocks without an SDK, and
+phase 5 validates the output with a real Ren'Py 8.5.1 engine (lint, catalogue
+comparison, in-game run).  It has no runtime dependency: Python 3.10+ and the
+standard library are enough.
 See [`reports/PHASE1_REPORT.md`](reports/PHASE1_REPORT.md),
-[`reports/PHASE2_REPORT.md`](reports/PHASE2_REPORT.md) and
-[`reports/PHASE4_REPORT.md`](reports/PHASE4_REPORT.md) for exactly what is
+[`reports/PHASE2_REPORT.md`](reports/PHASE2_REPORT.md),
+[`reports/PHASE4_REPORT.md`](reports/PHASE4_REPORT.md) and
+[`reports/PHASE5_REPORT.md`](reports/PHASE5_REPORT.md) for exactly what is
 tested, what is still missing and what was verified on real decompiled games.
 
 ## What the pipeline does

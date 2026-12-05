@@ -131,3 +131,26 @@ def test_write_dialogue_tree_round_trips(tmp_path) -> None:
     text = target.read_text(encoding="utf-8")
     assert "translate french start_" in text
     assert 'e "Bonjour"' in text
+
+
+def test_menu_units_do_not_produce_translate_blocks(tmp_path) -> None:
+    """Menu captions/choices are `strings` entries, never identifiers.
+
+    Verified against the real engine (Ren'Py 8.5.1): `renpy translate` writes no
+    menu block for this game, and menus go through the string store.
+    """
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "script.rpy").write_text(
+        'label start:\n    menu:\n        "Go left":\n            jump done\n'
+        "label done:\n    return\n",
+        encoding="utf-8",
+    )
+    units = scan.scan_text(
+        (game / "script.rpy").read_text(encoding="utf-8"), "script.rpy"
+    ).units
+    assert any(unit.kind == scan.KIND_MENU for unit in units)
+
+    tree, problems = nativegen.dialogue_units(str(game), units, {"Go left": "À gauche"})
+    assert not problems
+    assert not tree.get("script.rpy")
