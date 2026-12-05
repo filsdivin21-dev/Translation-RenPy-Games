@@ -60,5 +60,4 @@ permission.
 
 Thank you for your time and for creating Vaniar.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X

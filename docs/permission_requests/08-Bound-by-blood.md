@@ -61,5 +61,4 @@ permission.
 
 Thank you for your time and for creating Bound by Blood.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X

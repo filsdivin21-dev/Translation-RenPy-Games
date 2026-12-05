@@ -62,5 +62,4 @@ permission.
 
 Thank you for your time and for creating Finding Mia.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X

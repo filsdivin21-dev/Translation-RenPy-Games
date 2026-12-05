@@ -62,5 +62,4 @@ permission.
 
 Thank you for your time and for creating New Horizon.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X

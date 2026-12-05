@@ -63,5 +63,4 @@ permission.
 
 Thank you for your time and for creating Clown Squad.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X

@@ -65,5 +65,4 @@ permission.
 
 Thank you for your time and for creating ORIGIN.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X

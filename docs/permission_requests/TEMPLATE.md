@@ -75,5 +75,4 @@ permission.
 
 Thank you for your time and for creating {GAME}.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X

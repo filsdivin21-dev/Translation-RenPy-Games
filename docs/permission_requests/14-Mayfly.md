@@ -64,5 +64,4 @@ permission.
 
 Thank you for your time and for creating Mayfly.
 
-{YOUR_NAME}
-{CONTACT}
+Mr X
