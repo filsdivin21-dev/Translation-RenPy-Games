@@ -1,0 +1,17 @@
+{
+  "game_id": "synthetic-pilot",
+  "game_version": "1.0",
+  "pack_language": "french",
+  "pack_version": "1.0.0",
+  "pipeline_version": "phase16",
+  "renpy_min": "8.5",
+  "renpy_max": "8.5",
+  "files": [
+    {
+      "path": "french/synthetic.rpy",
+      "sha256": "4531aa24906ca2ba20d1fedc1bb555898d881238960cd60988250c08b30b17ce"
+    }
+  ],
+  "install": "copy french/ into game/tl/french/",
+  "uninstall": "delete game/tl/french/"
+}

@@ -26,3 +26,6 @@ saves/
 log.txt
 traceback.txt
 errors.txt
+
+# Synthetic RenPy test project (large binary assets, keep locally)
+samples/android-pilot/renpy-project/

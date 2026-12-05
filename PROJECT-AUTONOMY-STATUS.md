@@ -31,6 +31,9 @@ No proprietary content imported.
   PHASE14_REPORT.md.
 - Phase 15: PC/Android compatibility matrix, PC/Android pack formats, deliverable
   structure, translations/README.md, CONTACT_TRACKER.md permission F column.
+- Phase 16: Unspoken Words Android audit, Android build env doc, synthetic Ren'Py
+  pilot, PC installer, Android install methods, compatibility diagnostic module,
+  docs/installation + docs/android + docs/reports.
 
 ## In progress
 
@@ -67,7 +70,7 @@ No proprietary content imported.
 
 ## Last commit
 
-- 42c09fa (phase 15 - PC/Android dual compatibility) on branch `phase8-final-integration`.
+- b4d8c4a (chore: update autonomy status last commit) on branch `phase8-final-integration`.
 
 ## Last backup
 
