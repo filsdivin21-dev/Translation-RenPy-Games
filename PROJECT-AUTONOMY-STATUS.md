@@ -2,8 +2,8 @@
 
 ## Global state
 
-Phase 14 complete: the 21 authorization requests have been adapted to the
-community non-commercial model (free French translation files only). No APK
+Phase 15 complete: PC/Android dual-compatibility preparation done (matrix,
+pack formats, deliverable structure). Phase 14 requests remain DRAFT. No APK
 distribution is requested. All drafts remain DRAFT; no written authorization
 received for any game; all legal statuses remain AUTORISATION NECESSAIRE.
 Private companion repo not yet created (no gh/token); template exists locally.
@@ -29,6 +29,8 @@ No proprietary content imported.
 - Phase 14: 21 requests adapted to community model (new A-I, no APK), TEMPLATE.md,
   CONTACT_TRACKER.md (new permission columns), COMMUNITY_TRANSLATION_POLICY.md,
   PHASE14_REPORT.md.
+- Phase 15: PC/Android compatibility matrix, PC/Android pack formats, deliverable
+  structure, translations/README.md, CONTACT_TRACKER.md permission F column.
 
 ## In progress
 
