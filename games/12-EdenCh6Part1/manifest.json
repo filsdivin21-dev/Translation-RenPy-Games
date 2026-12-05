@@ -1,0 +1,43 @@
+{
+  "id": "12-EdenCh6Part1",
+  "display_name": "Eden Ch6 Part 1 (Downloader)",
+  "title_in_source": "Eden_Downloader",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "1.0",
+  "build_name": "Eden_Downloader",
+  "apk_file": "EdenCh6Part1_Downloader.apk",
+  "apk_sha256": "2170b74a8c54e95b43c18a02b64e0d5151f64c71870e81badd8a0e97a3626edb",
+  "files_extracted": 15,
+  "bytes_extracted": 754808,
+  "rpy_decompiled": 5,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "None": 1
+  },
+  "scan": {
+    "files_scanned": 4,
+    "skipped_files": 0,
+    "units": 208,
+    "counts_by_kind": {
+      "python_string": 108,
+      "say": 99,
+      "screen_string": 1
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/12-EdenCh6Part1",
+  "notes": [
+    "APK downloader : le contenu du jeu n'est pas embarqué.",
+    "Aucune traduction française déjà présente.",
+    "APK downloader : le contenu du jeu n'est pas embarqué.",
+    "Aucune traduction française déjà présente."
+  ]
+}

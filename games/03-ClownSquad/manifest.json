@@ -1,0 +1,51 @@
+{
+  "id": "03-ClownSquad",
+  "display_name": "ClownSquad",
+  "title_in_source": "Clown Squad",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": null,
+  "build_name": null,
+  "apk_file": "ClownSquad [Android] 1080p_3.apk",
+  "apk_sha256": "914c27c928c171eacaf12772bee95ba2d6e6bcf7d7a9de5fcb4bf60851e06d84",
+  "files_extracted": 328,
+  "bytes_extracted": 93710547,
+  "rpy_decompiled": 41,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "None": 2,
+    "russian": 78,
+    "schinese": 219
+  },
+  "declared_translate_languages": {
+    "None": 1,
+    "russian": 7,
+    "schinese": 11
+  },
+  "scan": {
+    "files_scanned": 13,
+    "skipped_files": 5,
+    "units": 5964,
+    "counts_by_kind": {
+      "python_string": 173,
+      "say": 5765,
+      "screen_string": 26
+    },
+    "problem_count": 5,
+    "problems_sample": [
+      "assets/x-game/x-custom_transitions/x-dreamy.rpy:53: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-dreamy_zoom.rpy:84: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-glitch_memories.rpy:62: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-linear_blur.rpy:71: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-simple_zoom.rpy:54: unclosed triple-quoted string"
+    ]
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/03-ClownSquad",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

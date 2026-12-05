@@ -1,0 +1,48 @@
+{
+  "id": "04-F60Collection",
+  "display_name": "F60 Collection",
+  "title_in_source": "F60_COLLECTION",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "1.0.0",
+  "build_name": "F60_COLLECTION",
+  "apk_file": "com.bezdargames.f60collection-1.0.0-1795249597-release.apk",
+  "apk_sha256": "5799e47c8d8988156e8baf59fae9e120971f2ba8d9e0a3fa58a65817befed0ff",
+  "files_extracted": 183,
+  "bytes_extracted": 162215833,
+  "rpy_decompiled": 149,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "english": 42,
+    "None": 1,
+    "russian": 17,
+    "schinese": 61
+  },
+  "declared_translate_languages": {
+    "english": 44,
+    "None": 1,
+    "russian": 9,
+    "schinese": 41
+  },
+  "scan": {
+    "files_scanned": 49,
+    "skipped_files": 0,
+    "units": 5524,
+    "counts_by_kind": {
+      "menu": 110,
+      "python_string": 1738,
+      "say": 3670,
+      "screen_string": 6
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/04-F60Collection",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "13-FindingMia",
+  "display_name": "Finding Mia",
+  "title_in_source": "Finding Mia",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.3",
+  "build_name": "Finding_Mia",
+  "apk_file": "FindingMia-v0.3.apk",
+  "apk_sha256": "95f6e733cb0669e7053450e12e529408eb1c503b9ae80a8f8ee3a02dff7dd4a3",
+  "files_extracted": 24,
+  "bytes_extracted": 1563104,
+  "rpy_decompiled": 15,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "None": 1
+  },
+  "scan": {
+    "files_scanned": 14,
+    "skipped_files": 0,
+    "units": 6153,
+    "counts_by_kind": {
+      "menu": 33,
+      "python_string": 120,
+      "say": 5957,
+      "screen_string": 43
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/13-FindingMia",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

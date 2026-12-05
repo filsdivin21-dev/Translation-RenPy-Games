@@ -1,0 +1,54 @@
+{
+  "id": "06-Leviathan",
+  "display_name": "Leviathan",
+  "title_in_source": "Leviathan",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.4.5",
+  "build_name": "Leviathan",
+  "apk_file": "com.ovis.leviathan-0.4.5-1786819193-release.apk",
+  "apk_sha256": "dc2fef5f1ddbc1c18d2c66f3018498cba512e3fc8880dd379497c63bf9912eab",
+  "files_extracted": 183,
+  "bytes_extracted": 211527954,
+  "rpy_decompiled": 136,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "chinese": 41,
+    "portuguese": 21,
+    "russian": 44,
+    "vietnamese": 22
+  },
+  "declared_translate_languages": {
+    "chinese": 20,
+    "portuguese": 20,
+    "russian": 21,
+    "vietnamese": 20
+  },
+  "scan": {
+    "files_scanned": 43,
+    "skipped_files": 5,
+    "units": 4483,
+    "counts_by_kind": {
+      "menu": 87,
+      "python_string": 187,
+      "say": 4191,
+      "screen_string": 18
+    },
+    "problem_count": 5,
+    "problems_sample": [
+      "assets/x-game/x-bin/x-scripts/x-global/x-01_shaders.rpy:449: unclosed triple-quoted string",
+      "assets/x-game/x-bin/x-scripts/x-global/x-02_scene_shaders.rpy:119: unclosed triple-quoted string",
+      "assets/x-game/x-bin/x-scripts/x-shared/x-02_widgets.rpy:271: unclosed triple-quoted string",
+      "assets/x-game/x-bin/x-scripts/x-shared/x-03_notify.rpy:304: unclosed triple-quoted string",
+      "assets/x-game/x-bin/x-scripts/x-shared/x-05_transitions.rpy:232: unclosed triple-quoted string"
+    ]
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/06-Leviathan",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

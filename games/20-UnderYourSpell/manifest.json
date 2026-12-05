@@ -1,0 +1,53 @@
+{
+  "id": "20-UnderYourSpell",
+  "display_name": "Under Your Spell",
+  "title_in_source": "Under Your Spell",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.5.7",
+  "build_name": "Under_Your_Spell",
+  "apk_file": "Under_Your_Spell-0.5.7-and_2.apk",
+  "apk_sha256": "35787cd967dd9bdfdba3badf834b198a4375906b5db72154347a9fcc8d77b25d",
+  "files_extracted": 227,
+  "bytes_extracted": 8604395,
+  "rpy_decompiled": 217,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "Brazilian": 33,
+    "Chinese": 34,
+    "None": 2,
+    "Russian": 34,
+    "Spanish": 34,
+    "Spellcheck": 33
+  },
+  "declared_translate_languages": {
+    "Brazilian": 29,
+    "Chinese": 61,
+    "None": 1,
+    "Russian": 152,
+    "Spanish": 55,
+    "Spellcheck": 30
+  },
+  "scan": {
+    "files_scanned": 48,
+    "skipped_files": 0,
+    "units": 12481,
+    "counts_by_kind": {
+      "menu": 632,
+      "monologue": 42,
+      "python_string": 635,
+      "say": 11150,
+      "screen_string": 22
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/20-UnderYourSpell",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

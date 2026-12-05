@@ -1,0 +1,44 @@
+{
+  "id": "10-Crossrealm",
+  "display_name": "Crossrealm",
+  "title_in_source": "Cross Realms",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.4.1",
+  "build_name": "CrossRealms",
+  "apk_file": "crossrealm.game-0.4.1-1772372576-release.apk",
+  "apk_sha256": "eac5d55b4a5f0914a22ab21eb95c70802144e96abdd964a102460f12b32a3c42",
+  "files_extracted": 123,
+  "bytes_extracted": 38400338,
+  "rpy_decompiled": 63,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "schinese": 80,
+    "turkish": 11
+  },
+  "declared_translate_languages": {
+    "schinese": 28,
+    "turkish": 1
+  },
+  "scan": {
+    "files_scanned": 22,
+    "skipped_files": 0,
+    "units": 12233,
+    "counts_by_kind": {
+      "menu": 208,
+      "python_string": 207,
+      "say": 11755,
+      "screen_string": 63
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/10-Crossrealm",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

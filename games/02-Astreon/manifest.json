@@ -1,0 +1,52 @@
+{
+  "id": "02-Astreon",
+  "display_name": "Astreon",
+  "title_in_source": "Astreon",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": null,
+  "build_name": "Astreon",
+  "apk_file": "Astreon android [0.4.5].apk",
+  "apk_sha256": "c48259a21c131c9db7383218160111606e32f161576f297207698cdee611f2b4",
+  "files_extracted": 420,
+  "bytes_extracted": 213016596,
+  "rpy_decompiled": 73,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "chinese": 23,
+    "None": 3,
+    "russian": 353
+  },
+  "declared_translate_languages": {
+    "chinese": 13,
+    "None": 1,
+    "russian": 35
+  },
+  "scan": {
+    "files_scanned": 26,
+    "skipped_files": 5,
+    "units": 22102,
+    "counts_by_kind": {
+      "menu": 96,
+      "python_string": 1963,
+      "say": 20007,
+      "screen_string": 36
+    },
+    "problem_count": 5,
+    "problems_sample": [
+      "assets/x-game/x-custom_transitions/x-dreamy.rpy:53: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-dreamy_zoom.rpy:84: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-glitch_memories.rpy:62: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-linear_blur.rpy:71: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-simple_zoom.rpy:54: unclosed triple-quoted string"
+    ]
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/02-Astreon",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "14-Mayfly",
+  "display_name": "Mayfly",
+  "title_in_source": "Mayfly",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "chinese",
+  "version_in_source": "0.2.0.1",
+  "build_name": "Mayfly",
+  "apk_file": "mayfly.com-0.2.0.1-1737552339-release.apk",
+  "apk_sha256": "fa408c6819c1471695323590fede3cac929e13895411cbab66337e7c5442a4c3",
+  "files_extracted": 164,
+  "bytes_extracted": 399994412,
+  "rpy_decompiled": 36,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "English": 62,
+    "None": 2,
+    "russian": 59,
+    "TraditionalChinese": 16
+  },
+  "declared_translate_languages": {
+    "English": 10,
+    "english": 3,
+    "None": 1,
+    "russian": 7,
+    "Russian": 1,
+    "TraditionalChinese": 10
+  },
+  "scan": {
+    "files_scanned": 9,
+    "skipped_files": 5,
+    "units": 6739,
+    "counts_by_kind": {
+      "menu": 44,
+      "python_string": 207,
+      "say": 6487,
+      "screen_string": 1
+    },
+    "problem_count": 5,
+    "problems_sample": [
+      "assets/x-game/x-custom_transitions/x-dreamy.rpy:53: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-dreamy_zoom.rpy:84: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-glitch_memories.rpy:62: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-linear_blur.rpy:71: unclosed triple-quoted string",
+      "assets/x-game/x-custom_transitions/x-simple_zoom.rpy:54: unclosed triple-quoted string"
+    ]
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/14-Mayfly",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

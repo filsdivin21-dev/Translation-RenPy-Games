@@ -1,0 +1,191 @@
+[
+  {
+    "id": "01-Artifice",
+    "title": "Artifice",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 9817,
+    "french_present": true,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "02-Astreon",
+    "title": "Astreon",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 22102,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "03-ClownSquad",
+    "title": "Clown Squad",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 5964,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "04-F60Collection",
+    "title": "F60_COLLECTION",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 5524,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "05-LensLust",
+    "title": "Lens Lust",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 3454,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "06-Leviathan",
+    "title": "Leviathan",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 4483,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "07-UnspokenWords",
+    "title": "Unspoken Words",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 906,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "08-BoundByBlood",
+    "title": "Bound by blood",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 1317,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "09-CorrectionalChurch",
+    "title": "Correctional Church",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 3656,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "10-Crossrealm",
+    "title": "Cross Realms",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 12233,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "11-Dawnfall",
+    "title": "Dawnfall",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 2147,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "12-EdenCh6Part1",
+    "title": "Eden_Downloader",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 208,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "13-FindingMia",
+    "title": "Finding Mia",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 6153,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "14-Mayfly",
+    "title": "Mayfly",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 6739,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "15-NewHorizon",
+    "title": "New Horizon",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 20191,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "16-ORIGIN",
+    "title": "ORIGIN",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 1930,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "17-Phoenixes",
+    "title": "Phoenixes",
+    "engine": "godot",
+    "renpy_pipeline_applicable": false,
+    "units": null,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "18-Sicae",
+    "title": "Sicae",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 14322,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "19-TheDarknessWithin",
+    "title": "The Darkness Within",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 2736,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "20-UnderYourSpell",
+    "title": "Under Your Spell",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 12481,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  },
+  {
+    "id": "21-VANIAR",
+    "title": "Vaniar",
+    "engine": "renpy",
+    "renpy_pipeline_applicable": true,
+    "units": 4007,
+    "french_present": false,
+    "rights_status": "unknown - authorization to obtain before any publication"
+  }
+]

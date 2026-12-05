@@ -1,0 +1,50 @@
+{
+  "id": "15-NewHorizon",
+  "display_name": "New Horizon",
+  "title_in_source": "New Horizon",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.4",
+  "build_name": "NewHorizon",
+  "apk_file": "newhorizon-0.4-android_2.apk",
+  "apk_sha256": "c0d711e14ce75614507583db224f68aac34a644b957192b64f62d532e1258758",
+  "files_extracted": 82,
+  "bytes_extracted": 20322299,
+  "rpy_decompiled": 72,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "german": 10,
+    "None": 2,
+    "schinese": 15,
+    "spanish": 14,
+    "tchinese": 15
+  },
+  "declared_translate_languages": {
+    "german": 8,
+    "None": 1,
+    "schinese": 19,
+    "spanish": 8,
+    "tchinese": 19
+  },
+  "scan": {
+    "files_scanned": 17,
+    "skipped_files": 0,
+    "units": 20191,
+    "counts_by_kind": {
+      "menu": 230,
+      "python_string": 298,
+      "say": 19624,
+      "screen_string": 39
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/15-NewHorizon",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

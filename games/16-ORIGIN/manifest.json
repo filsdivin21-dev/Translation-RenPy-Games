@@ -1,0 +1,42 @@
+{
+  "id": "16-ORIGIN",
+  "display_name": "ORIGIN",
+  "title_in_source": "ORIGIN",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "chinese",
+  "version_in_source": null,
+  "build_name": "ORIGIN",
+  "apk_file": "ORIGIN-Android-Chinese.apk",
+  "apk_sha256": "aff6ab030c845666c41c3aa93f3d0c0a5c7f02261f46157128eca8073e53c968",
+  "files_extracted": 42,
+  "bytes_extracted": 1256188,
+  "rpy_decompiled": 25,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "None": 1
+  },
+  "scan": {
+    "files_scanned": 24,
+    "skipped_files": 0,
+    "units": 1930,
+    "counts_by_kind": {
+      "menu": 44,
+      "python_string": 177,
+      "say": 1655,
+      "screen_string": 54
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/16-ORIGIN",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

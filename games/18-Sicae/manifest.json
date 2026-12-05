@@ -1,0 +1,42 @@
+{
+  "id": "18-Sicae",
+  "display_name": "Sicae Ep.7",
+  "title_in_source": "Sicae",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "Ep.7",
+  "build_name": "Sicae",
+  "apk_file": "Sicae-Ep.7-android.apk",
+  "apk_sha256": "b4adb4f4c72eec4ad28b704f54d1224ed81700b9686ea050e2bd3483cdfde760",
+  "files_extracted": 29,
+  "bytes_extracted": 5074668,
+  "rpy_decompiled": 18,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "None": 1
+  },
+  "scan": {
+    "files_scanned": 17,
+    "skipped_files": 0,
+    "units": 14322,
+    "counts_by_kind": {
+      "menu": 140,
+      "python_string": 107,
+      "say": 14065,
+      "screen_string": 10
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/18-Sicae",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

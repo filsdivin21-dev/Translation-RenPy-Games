@@ -1,0 +1,47 @@
+{
+  "id": "01-Artifice",
+  "display_name": "Artifice",
+  "title_in_source": "Artifice",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.1",
+  "build_name": "Artifice",
+  "apk_file": "Artifice-0.1.apk",
+  "apk_sha256": "f008b7df656ee367d64b85407083b46161c1522b8aa07775d4e44f04715841a3",
+  "files_extracted": 77,
+  "bytes_extracted": 28860485,
+  "rpy_decompiled": 59,
+  "french_present": true,
+  "french_file_count": 11,
+  "translation_directories": {
+    "chinese": 21,
+    "french": 11,
+    "indonesia": 11,
+    "None": 2,
+    "spanish": 11
+  },
+  "declared_translate_languages": {
+    "chinese": 15,
+    "french": 11,
+    "indonesia": 14,
+    "None": 1,
+    "spanish": 9
+  },
+  "scan": {
+    "files_scanned": 13,
+    "skipped_files": 0,
+    "units": 9817,
+    "counts_by_kind": {
+      "menu": 23,
+      "python_string": 504,
+      "say": 9285,
+      "screen_string": 5
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/01-Artifice",
+  "notes": []
+}

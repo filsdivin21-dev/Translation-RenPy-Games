@@ -1,0 +1,48 @@
+{
+  "id": "09-CorrectionalChurch",
+  "display_name": "Correctional Church",
+  "title_in_source": "Correctional Church",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.3",
+  "build_name": "CorrectionalChurch",
+  "apk_file": "correctional.church-0.3-1789196611-release_2.apk",
+  "apk_sha256": "b0576d9960b8190a38d0f0b75dcef73bd65838e171e62ce00227a0504f5b85c3",
+  "files_extracted": 32,
+  "bytes_extracted": 2567144,
+  "rpy_decompiled": 23,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "chinese": 5,
+    "english": 5,
+    "indonesian": 5,
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "chinese": 4,
+    "english": 4,
+    "indonesian": 4,
+    "None": 2
+  },
+  "scan": {
+    "files_scanned": 7,
+    "skipped_files": 0,
+    "units": 3656,
+    "counts_by_kind": {
+      "menu": 57,
+      "python_string": 215,
+      "say": 3382,
+      "screen_string": 2
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/09-CorrectionalChurch",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

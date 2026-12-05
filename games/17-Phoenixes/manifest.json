@@ -1,0 +1,25 @@
+{
+  "id": "17-Phoenixes",
+  "display_name": "Phoenixes",
+  "title_in_source": null,
+  "engine": "godot",
+  "renpy_pipeline_applicable": false,
+  "source_language": "unknown",
+  "version_in_source": null,
+  "build_name": null,
+  "apk_file": "Phoenixes-v16.0.0_Android_4.apk",
+  "apk_sha256": "5a6164419a4dbc46cfd7a804737a5acc72e3c699c9ac86f2f388abb8780b227c",
+  "files_extracted": 4748,
+  "bytes_extracted": 78896855,
+  "rpy_decompiled": 0,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {},
+  "declared_translate_languages": {},
+  "scan": {
+    "skipped": "non-renpy engine"
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/17-Phoenixes",
+  "notes": []
+}

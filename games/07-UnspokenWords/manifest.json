@@ -1,0 +1,46 @@
+{
+  "id": "07-UnspokenWords",
+  "display_name": "patrican UW",
+  "title_in_source": "Unspoken Words",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.1-demoSC",
+  "build_name": "UnspokenWords",
+  "apk_file": "com.patrican.uw-0-1780771514-release.apk",
+  "apk_sha256": "b3a887302b8a96fc2b4d04425244792dc0bd12908ff6ac39317ebdef729410cf",
+  "files_extracted": 75,
+  "bytes_extracted": 1274270,
+  "rpy_decompiled": 65,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "chinese": 20,
+    "None": 2,
+    "vietnamese": 20
+  },
+  "declared_translate_languages": {
+    "chinese": 27,
+    "None": 1,
+    "vietnamese": 30
+  },
+  "scan": {
+    "files_scanned": 24,
+    "skipped_files": 0,
+    "units": 906,
+    "counts_by_kind": {
+      "menu": 11,
+      "python_string": 234,
+      "say": 654,
+      "screen_string": 7
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/07-UnspokenWords",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

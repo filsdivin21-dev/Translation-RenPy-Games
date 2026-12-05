@@ -1,0 +1,42 @@
+{
+  "id": "21-VANIAR",
+  "display_name": "VANIAR",
+  "title_in_source": "Vaniar",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.4.1",
+  "build_name": "Vaniar",
+  "apk_file": "VANIAR - [0.4.1] - ANDROID.apk",
+  "apk_sha256": "6fda42db537f6a87067bee8bf40148d43c89a7fbe2a052f73d0913d993a9ff60",
+  "files_extracted": 59,
+  "bytes_extracted": 2237643,
+  "rpy_decompiled": 50,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "None": 1
+  },
+  "scan": {
+    "files_scanned": 49,
+    "skipped_files": 0,
+    "units": 4007,
+    "counts_by_kind": {
+      "menu": 16,
+      "python_string": 124,
+      "say": 3859,
+      "screen_string": 8
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/21-VANIAR",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

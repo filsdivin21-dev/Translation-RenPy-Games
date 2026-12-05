@@ -1,0 +1,47 @@
+{
+  "id": "19-TheDarknessWithin",
+  "display_name": "The Darkness Within",
+  "title_in_source": "The Darkness Within",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "0.1",
+  "build_name": "TheDarknessWithin",
+  "apk_file": "TheDarknessWithin-0.1.apk",
+  "apk_sha256": "288be9ab2c220389531b48e198aff98a01675484b6cb520966f308a49d01f384",
+  "files_extracted": 114,
+  "bytes_extracted": 20207805,
+  "rpy_decompiled": 92,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "chinese": 37,
+    "None": 2,
+    "vietnamese": 24
+  },
+  "declared_translate_languages": {
+    "chinese": 23,
+    "None": 1,
+    "vietnamese": 22
+  },
+  "scan": {
+    "files_scanned": 41,
+    "skipped_files": 0,
+    "units": 2736,
+    "counts_by_kind": {
+      "menu": 26,
+      "monologue": 6,
+      "python_string": 323,
+      "say": 2379,
+      "screen_string": 2
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/19-TheDarknessWithin",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

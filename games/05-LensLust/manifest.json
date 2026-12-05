@@ -1,0 +1,42 @@
+{
+  "id": "05-LensLust",
+  "display_name": "lenslust TH",
+  "title_in_source": "Lens Lust",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": null,
+  "build_name": "LensLust_0.2.3",
+  "apk_file": "com.lenslust.th-2.3-1778434241-release.apk",
+  "apk_sha256": "05b8f45e41588c1caa7aca7eef73e619d823866cba1d04e6f932d2d2db1723be",
+  "files_extracted": 25,
+  "bytes_extracted": 1350961,
+  "rpy_decompiled": 15,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "None": 1
+  },
+  "scan": {
+    "files_scanned": 14,
+    "skipped_files": 0,
+    "units": 3454,
+    "counts_by_kind": {
+      "menu": 36,
+      "python_string": 138,
+      "say": 3269,
+      "screen_string": 11
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/05-LensLust",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}

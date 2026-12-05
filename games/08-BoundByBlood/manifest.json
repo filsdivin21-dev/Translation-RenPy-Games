@@ -1,0 +1,45 @@
+{
+  "id": "08-BoundByBlood",
+  "display_name": "Bound By Blood",
+  "title_in_source": "Bound by blood",
+  "engine": "renpy",
+  "renpy_pipeline_applicable": true,
+  "source_language": "latin",
+  "version_in_source": "Prologue",
+  "build_name": "BoundByBlood",
+  "apk_file": "com.perssontm.boundbyblood-1.0-1782078265-release.apk",
+  "apk_sha256": "7dcfd1c14138948c2b9d02c67538edc92d487f30ac5021f80c81d61e00520b30",
+  "files_extracted": 148,
+  "bytes_extracted": 81204301,
+  "rpy_decompiled": 130,
+  "french_present": false,
+  "french_file_count": 0,
+  "translation_directories": {
+    "chinese": 61,
+    "None": 2
+  },
+  "declared_translate_languages": {
+    "chinese": 42,
+    "None": 1
+  },
+  "scan": {
+    "files_scanned": 80,
+    "skipped_files": 0,
+    "units": 1317,
+    "counts_by_kind": {
+      "menu": 2,
+      "monologue": 1,
+      "python_string": 120,
+      "say": 1091,
+      "screen_string": 103
+    },
+    "problem_count": 0,
+    "problems_sample": []
+  },
+  "rights_status": "unknown - authorization to obtain before any publication",
+  "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/08-BoundByBlood",
+  "notes": [
+    "Aucune traduction française déjà présente.",
+    "Aucune traduction française déjà présente."
+  ]
+}
