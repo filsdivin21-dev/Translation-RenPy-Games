@@ -56,7 +56,7 @@ and creation procedure documented. No private repo created yet (no gh/token).
 
 ## Last commit
 
-- 2f9c1ec (phase 11 rights audit + private repo template) on branch `phase8-final-integration`.
+- aa7f596 (permission request draft + config template) on branch `phase8-final-integration`.
 
 ## Last backup
 
