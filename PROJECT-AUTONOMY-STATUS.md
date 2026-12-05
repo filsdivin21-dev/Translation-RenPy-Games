@@ -67,7 +67,7 @@ No proprietary content imported.
 
 ## Last commit
 
-- fa8d4fd (phase 14 - adapt authorization requests to community model) on branch `phase8-final-integration`.
+- 42c09fa (phase 15 - PC/Android dual compatibility) on branch `phase8-final-integration`.
 
 ## Last backup
 
