@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-from . import generate, mask, native, nativegen, scan, validate, xprefix
+from . import generate, mask, native, nativegen, scan, skip, validate, xprefix
 from .scan import Unit
 
 
@@ -194,6 +194,28 @@ def cmd_generate(args: argparse.Namespace) -> int:
     units = _load_units(args.units)
     translations = _load_translations(args.translations)
 
+    skip_result = None
+    if getattr(args, "skip_config", None):
+        skip_config = skip.load_config(args.skip_config)
+        skip_result = skip.apply(units, translations, skip_config, language=args.language)
+        translations = skip_result.translations
+        print(
+            "translation skip: "
+            f"translated={skip_result.counts.translated} "
+            f"preserved={skip_result.counts.preserved} "
+            f"review={skip_result.counts.review_pending} "
+            f"locks={skip_result.counts.locked_terms} "
+            f"resolved={skip_result.counts.resolved} "
+            f"held={skip_result.counts.held}"
+        )
+        if getattr(args, "skip_inventory", None):
+            _write_json(args.skip_inventory, skip_result.to_dict())
+            print(f"written: {args.skip_inventory}")
+        if getattr(args, "skip_report", None):
+            with open(args.skip_report, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(skip.markdown_inventory(skip_result))
+            print(f"written: {args.skip_report}")
+
     stats = generate.write_strings_tree(
         units,
         translations,
@@ -210,7 +232,7 @@ def cmd_generate(args: argparse.Namespace) -> int:
     for problem in stats.problems:
         print(f"PROBLEM {problem}")
 
-    if stats.entries == 0:
+    if stats.entries == 0 and not (skip_result and skip_result.counts.preserved):
         print("ERROR no translation to write (empty --translations or no matching unit)")
         return 1
 
@@ -222,13 +244,26 @@ def cmd_generate(args: argparse.Namespace) -> int:
 
     tl_dir = generate.tl_directory(args.out, args.layout, args.language)
     sources = {unit.source for unit in units}
-    report = validate.check_tl_directory(tl_dir, args.language, sources=sources)
-    _print_report(report)
+    report_ok = True
+    if stats.written_files or os.path.isdir(tl_dir):
+        report = validate.check_tl_directory(tl_dir, args.language, sources=sources)
+        _print_report(report)
+        report_ok = report.ok
 
     if args.json:
         _write_json(args.json, report.to_dict())
 
-    return 0 if report.ok and not stats.problems else 1
+    gate_failed = bool(skip_result and skip_result.blocked)
+    if gate_failed:
+        print("ERROR translation skip gate failed (unresolved review or broken lock)")
+        for item in skip_result.review_pending:
+            print(f"  REVIEW {item.unit.id}: {item.reasons}")
+        for item in skip_result.lock_violations:
+            print(f"  LOCK {item.unit.id}: {item.lock_violations}")
+        for problem in skip_result.problems:
+            print(f"  PROBLEM {problem}")
+
+    return 0 if (report_ok and not stats.problems and not gate_failed) else 1
 
 
 def cmd_check(args: argparse.Namespace) -> int:
@@ -286,6 +321,28 @@ def cmd_native_build(args: argparse.Namespace) -> int:
     units = _load_units(args.units)
     translations = _load_translations(args.translations)
 
+    skip_result = None
+    if getattr(args, "skip_config", None):
+        skip_config = skip.load_config(args.skip_config)
+        skip_result = skip.apply(units, translations, skip_config, language=args.language)
+        translations = skip_result.translations
+        print(
+            "translation skip: "
+            f"translated={skip_result.counts.translated} "
+            f"preserved={skip_result.counts.preserved} "
+            f"review={skip_result.counts.review_pending} "
+            f"locks={skip_result.counts.locked_terms} "
+            f"resolved={skip_result.counts.resolved} "
+            f"held={skip_result.counts.held}"
+        )
+        if getattr(args, "skip_inventory", None):
+            _write_json(args.skip_inventory, skip_result.to_dict())
+            print(f"written: {args.skip_inventory}")
+        if getattr(args, "skip_report", None):
+            with open(args.skip_report, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(skip.markdown_inventory(skip_result))
+            print(f"written: {args.skip_report}")
+
     stats = nativegen.write_dialogue_tree(
         args.game,
         units,
@@ -314,7 +371,17 @@ def cmd_native_build(args: argparse.Namespace) -> int:
     if args.json:
         _write_json(args.json, report.to_dict())
 
-    return 0 if report.ok and not stats.problems else 1
+    gate_failed = bool(skip_result and skip_result.blocked)
+    if gate_failed:
+        print("ERROR translation skip gate failed (unresolved review or broken lock)")
+        for item in skip_result.review_pending:
+            print(f"  REVIEW {item.unit.id}: {item.reasons}")
+        for item in skip_result.lock_violations:
+            print(f"  LOCK {item.unit.id}: {item.lock_violations}")
+        for problem in skip_result.problems:
+            print(f"  PROBLEM {problem}")
+
+    return 0 if (report.ok and not stats.problems and not gate_failed) else 1
 
 
 def cmd_native_apply(args: argparse.Namespace) -> int:
@@ -334,6 +401,60 @@ def cmd_native_apply(args: argparse.Namespace) -> int:
         print(f"PROBLEM {problem}")
     print(f"written: {args.out}")
     return 0 if not stats.problems else 1
+
+
+def cmd_skip_check(args: argparse.Namespace) -> int:
+    config = skip.load_config(args.config)
+    units = _load_units(args.units)
+    translations = _load_translations(args.translations) if args.translations else {}
+
+    if args.language:
+        language = args.language
+    else:
+        language = config.language or "french"
+
+    result = skip.apply(units, translations, config, language=language)
+    _print_report_summary(result)
+
+    if args.json:
+        _write_json(args.json, result.to_dict())
+        print(f"written: {args.json}")
+    if args.markdown:
+        with open(args.markdown, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(skip.markdown_inventory(result))
+        print(f"written: {args.markdown}")
+
+    if result.blocked:
+        print("ERROR translation skip gate failed")
+        return 1
+    return 0
+
+
+def _print_report_summary(result: skip.SkipResult) -> None:
+    counts = result.counts
+    print("units:          ", counts.units)
+    print("translated:     ", counts.translated)
+    print("preserved:      ", counts.preserved)
+    print("protected terms:", counts.locked_terms)
+    print("review pending: ", counts.review_pending)
+    print("resolved:       ", counts.resolved)
+    print("untranslated:   ", counts.untranslated)
+    print("held:           ", counts.held)
+    print("lock violations:", counts.lock_violations)
+    print("gate:           ", "BLOCKED" if result.blocked else "PASS")
+
+
+def cmd_skip_resolve(args: argparse.Namespace) -> int:
+    entry = skip.resolve(
+        args.config,
+        rule_id=args.rule,
+        unit_id=args.unit,
+        note=args.note or "",
+        status=args.status,
+        out_path=args.out,
+    )
+    print("resolved:", entry)
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -379,6 +500,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--force-language", action="store_true", help="also write zz_language_force.rpy"
     )
     generate_parser.add_argument("--json", help="write the post-generation report as JSON")
+    generate_parser.add_argument("--skip-config", help="translation_skip.json to apply")
+    generate_parser.add_argument("--skip-inventory", help="write the TS inventory as JSON")
+    generate_parser.add_argument("--skip-report", help="write the TS inventory as Markdown")
     generate_parser.set_defaults(func=cmd_generate)
 
     check_parser = subparsers.add_parser("check", help="static checks on a tl/<language> directory")
@@ -420,6 +544,9 @@ def build_parser() -> argparse.ArgumentParser:
     native_build.add_argument("--out", required=True, help="game/ directory (pc) or APK root (apk)")
     native_build.add_argument("--force", action="store_true", help="overwrite existing files")
     native_build.add_argument("--json", help="write the post-generation report as JSON")
+    native_build.add_argument("--skip-config", help="translation_skip.json to apply")
+    native_build.add_argument("--skip-inventory", help="write the TS inventory as JSON")
+    native_build.add_argument("--skip-report", help="write the TS inventory as Markdown")
     native_build.set_defaults(func=cmd_native_build)
 
     native_apply = subparsers.add_parser(
@@ -430,6 +557,33 @@ def build_parser() -> argparse.ArgumentParser:
     native_apply.add_argument("--out", required=True, help="output .rpy file")
     native_apply.add_argument("--language", default=None)
     native_apply.set_defaults(func=cmd_native_apply)
+
+    skip_check_parser = subparsers.add_parser(
+        "skip-check", help="validate translations against a translation_skip.json"
+    )
+    skip_check_parser.add_argument("--config", required=True, help="translation_skip.json")
+    skip_check_parser.add_argument("--units", required=True, help="units JSON produced by scan")
+    skip_check_parser.add_argument("--translations", help="JSON map unit id -> translation")
+    skip_check_parser.add_argument("--language", help="override the language")
+    skip_check_parser.add_argument("--json", help="write the inventory as JSON")
+    skip_check_parser.add_argument("--markdown", help="write the inventory as Markdown")
+    skip_check_parser.set_defaults(func=cmd_skip_check)
+
+    skip_resolve_parser = subparsers.add_parser(
+        "skip-resolve", help="record a resolution for a Translation Skip rule"
+    )
+    skip_resolve_parser.add_argument("--config", required=True, help="translation_skip.json")
+    skip_resolve_parser.add_argument("--rule", required=True, help="rule id to resolve")
+    skip_resolve_parser.add_argument("--unit", help="specific unit id (omit for the whole rule)")
+    skip_resolve_parser.add_argument("--note", help="resolution note")
+    skip_resolve_parser.add_argument(
+        "--status",
+        choices=skip.STATUSES,
+        default=skip.STATUS_RESOLVED,
+        help="resolution status",
+    )
+    skip_resolve_parser.add_argument("--out", help="write the updated config to another file")
+    skip_resolve_parser.set_defaults(func=cmd_skip_resolve)
 
     return parser
 

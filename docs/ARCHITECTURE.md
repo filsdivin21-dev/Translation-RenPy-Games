@@ -33,6 +33,7 @@ decompiled game (read-only)
 | `validate.py` | Token-preservation gate, literal validity, language consistency, duplicate detection, control-character and prose checks, `config.language` audit. |
 | `generate.py` | Render `translate <language> strings:` or `<identifier>:` blocks, in `pc` or `apk` layout. |
 | `xprefix.py` | Add/strip the Android `x-` prefix per path component and rebuild a `game/` tree from `assets/x-game`. |
+| `skip.py` | Translation Skip (TS): configurable rules (`preserve`, `review`, `lock`, `resolved`), per-unit decisions, inventory (JSON + Markdown), output marker guard, resolution ledger. Provider-neutral. |
 | `cli.py` | `python -m renpy_pipeline <command>` entry point. |
 
 ## Unit model

@@ -1,0 +1,34 @@
+{
+  "language": "french",
+  "game": "example_game",
+  "rules": [
+    {
+      "id": "ts-preserve-1",
+      "source": "EXAMPLE_TERM",
+      "action": "preserve",
+      "match": "word",
+      "reason": "Ambiguous terminology: keep the source word verbatim",
+      "marker": "TS-SKIP",
+      "status": "open"
+    },
+    {
+      "id": "ts-lock-1",
+      "source": "Hana",
+      "action": "lock",
+      "match": "word",
+      "reason": "Character name must never be translated",
+      "marker": "TS-LOCK",
+      "status": "open"
+    },
+    {
+      "id": "ts-review-1",
+      "source": "a tricky line",
+      "action": "review",
+      "match": "phrase",
+      "reason": "Ambiguous double meaning: human decision required",
+      "marker": "TS-REVIEW",
+      "status": "open"
+    }
+  ],
+  "resolutions": []
+}

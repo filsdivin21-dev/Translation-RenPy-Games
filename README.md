@@ -15,14 +15,17 @@ interpolations, escapes and structure.  Phase 4 adds `native-build`, which
 recomputes the identifiers Ren'Py itself generates, so a decompiled game can
 receive real `translate <language> <identifier>:` blocks without an SDK, and
 phase 5 validates the output with a real Ren'Py 8.5.1 engine (lint, catalogue
-comparison, in-game run), and phase 6 adds the generated menu filter
-(`zz_menu_filter.rpy`) without which Ren'Py never translates menu choices.
+comparison, in-game run), phase 6 adds the generated menu filter
+(`zz_menu_filter.rpy`) without which Ren'Py never translates menu choices, and
+phase 7 adds Translation Skip (TS): configurable preserve/review/lock rules,
+per-unit decisions, inventories and a final-validation gate.
 It has no runtime dependency: Python 3.10+ and the standard library are enough.
 See [`reports/PHASE1_REPORT.md`](reports/PHASE1_REPORT.md),
 [`reports/PHASE2_REPORT.md`](reports/PHASE2_REPORT.md),
 [`reports/PHASE4_REPORT.md`](reports/PHASE4_REPORT.md),
-[`reports/PHASE5_REPORT.md`](reports/PHASE5_REPORT.md) and
-[`reports/PHASE6_REPORT.md`](reports/PHASE6_REPORT.md) for exactly what is
+[`reports/PHASE5_REPORT.md`](reports/PHASE5_REPORT.md),
+[`reports/PHASE6_REPORT.md`](reports/PHASE6_REPORT.md) and
+[`reports/PHASE7_REPORT.md`](reports/PHASE7_REPORT.md) for exactly what is
 tested, what is still missing and what was verified on real decompiled games.
 
 ## What the pipeline does

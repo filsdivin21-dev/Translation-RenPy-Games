@@ -13,7 +13,7 @@ import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 
-from . import mask, native, strings
+from . import mask, native, skip, strings
 
 ERROR = "error"
 WARNING = "warning"
@@ -288,6 +288,14 @@ def check_tl_directory(
 
     for name, path in _iter_rpy(directory):
         parsed = native.parse_file(path)
+        with open(path, "r", encoding="utf-8-sig", errors="replace") as _marker_handle:
+            marker_text = _marker_handle.read()
+        for marker in sorted(set(skip.find_markers(marker_text))):
+            report.add(
+                ERROR,
+                "MARKER_IN_OUTPUT",
+                f"{name}: TS marker {marker!r} must never appear in a generated file",
+            )
         for problem in parsed.problems:
             report.add(ERROR, "PARSE", problem)
 

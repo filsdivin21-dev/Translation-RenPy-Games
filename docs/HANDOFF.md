@@ -1,5 +1,25 @@
 # Handoff
 
+## State at the end of phase 7 (Translation Skip)
+
+* Branch: `feat/renpy-pipeline-phase7-translation-skip` (from
+  `feat/renpy-pipeline-phase6-menu-filter`).
+* New module: `renpy_pipeline/skip.py` (provider-neutral).  New CLI commands:
+  `skip-check`, `skip-resolve`.  `generate` and `native-build` accept
+  `--skip-config`, `--skip-inventory`, `--skip-report`.
+* Actions: `preserve` (whole unit held, or fragment kept verbatim), `review`
+  (unit held, blocks the final gate until resolved), `lock` (fragment must
+  appear verbatim), plus the `resolved` state via rule status or a resolution
+  ledger.
+* Markers (`TS-SKIP`, `TS-REVIEW`, `TS-LOCK`, `TS-RESOLVED`) live in reports
+  and inventories only; `validate.check_tl_directory` raises `MARKER_IN_OUTPUT`
+  if one reaches a generated `.rpy`.
+* `preserve` units are not counted as missing translations or errors;
+  unresolved `review` units block final validation.
+* Example config: `examples/translation_skip.json`.
+* Tests: `165 passed, 2 skipped` (19 new in `tests/test_skip.py`).
+* No Unspoken Words translation modified; no APK built; no PR merged.
+
 ## State at the end of phase 6 (menu filter)
 
 * Branch: `feat/renpy-pipeline-phase6-menu-filter` (from
