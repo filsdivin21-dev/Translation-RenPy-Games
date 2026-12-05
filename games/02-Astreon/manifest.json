@@ -25,8 +25,8 @@
     "russian": 35
   },
   "scan": {
-    "files_scanned": 26,
-    "skipped_files": 5,
+    "files_scanned": 31,
+    "skipped_files": 0,
     "units": 22102,
     "counts_by_kind": {
       "menu": 96,
@@ -34,14 +34,8 @@
       "say": 20007,
       "screen_string": 36
     },
-    "problem_count": 5,
-    "problems_sample": [
-      "assets/x-game/x-custom_transitions/x-dreamy.rpy:53: unclosed triple-quoted string",
-      "assets/x-game/x-custom_transitions/x-dreamy_zoom.rpy:84: unclosed triple-quoted string",
-      "assets/x-game/x-custom_transitions/x-glitch_memories.rpy:62: unclosed triple-quoted string",
-      "assets/x-game/x-custom_transitions/x-linear_blur.rpy:71: unclosed triple-quoted string",
-      "assets/x-game/x-custom_transitions/x-simple_zoom.rpy:54: unclosed triple-quoted string"
-    ]
+    "problem_count": 0,
+    "problems_sample": []
   },
   "rights_status": "unknown - authorization to obtain before any publication",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/02-Astreon",

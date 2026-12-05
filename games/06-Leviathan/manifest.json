@@ -27,23 +27,17 @@
     "vietnamese": 20
   },
   "scan": {
-    "files_scanned": 43,
-    "skipped_files": 5,
-    "units": 4483,
+    "files_scanned": 48,
+    "skipped_files": 0,
+    "units": 4512,
     "counts_by_kind": {
       "menu": 87,
-      "python_string": 187,
-      "say": 4191,
+      "python_string": 189,
+      "say": 4218,
       "screen_string": 18
     },
-    "problem_count": 5,
-    "problems_sample": [
-      "assets/x-game/x-bin/x-scripts/x-global/x-01_shaders.rpy:449: unclosed triple-quoted string",
-      "assets/x-game/x-bin/x-scripts/x-global/x-02_scene_shaders.rpy:119: unclosed triple-quoted string",
-      "assets/x-game/x-bin/x-scripts/x-shared/x-02_widgets.rpy:271: unclosed triple-quoted string",
-      "assets/x-game/x-bin/x-scripts/x-shared/x-03_notify.rpy:304: unclosed triple-quoted string",
-      "assets/x-game/x-bin/x-scripts/x-shared/x-05_transitions.rpy:232: unclosed triple-quoted string"
-    ]
+    "problem_count": 0,
+    "problems_sample": []
   },
   "rights_status": "unknown - authorization to obtain before any publication",
   "local_source_path": "C:/Users/Administrateur/Downloads/Translation-RenPy-Games/06-Leviathan",

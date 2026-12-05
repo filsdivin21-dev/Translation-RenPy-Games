@@ -209,3 +209,33 @@ def test_scan_r_prefix_raw_literal_skipped() -> None:
     # Raw literals should not produce say units
     say_units = [u for u in result.units if u.kind == scan.KIND_SAY]
     assert len(say_units) == 0
+
+
+def test_scan_handles_multiple_triple_strings_on_one_line() -> None:
+    text = (
+        'init python:\n'
+        '    renpy.register_shader("x", variables="""\n'
+        '        uniform float u;\n'
+        '    """, fragment_functions="""\n'
+        '        vec2 f() { return vec2(0.0); }\n'
+        '    """)\n'
+    )
+    result = scan.scan_text(text, "shader.rpy")
+
+    assert result.problems == []
+    # No translatable units in a pure shader file.
+    assert result.count == 0
+
+
+def test_scan_handles_closing_and_opening_delimiter_on_same_line() -> None:
+    text = (
+        'init python:\n'
+        '    class A:\n'
+        '        """\n'
+        '        Docstring body.\n'
+        '        """\n'
+        '        x = 1\n'
+    )
+    result = scan.scan_text(text, "doc.rpy")
+
+    assert result.problems == []

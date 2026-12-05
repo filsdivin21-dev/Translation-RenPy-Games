@@ -391,6 +391,7 @@ def _extract_triple_strings(
     screen_indent: int | None = None
     monologue_delimiter = "\n\n"
     index = 0
+    column = 0
 
     while index < len(lines):
         raw_line = lines[index]
@@ -398,42 +399,50 @@ def _extract_triple_strings(
         stripped_full = line.lstrip()
         indent = len(line) - len(stripped_full)
 
-        if not stripped_full.strip() or stripped_full.startswith("#"):
-            index += 1
-            continue
-
-        if python_indent is not None and indent <= python_indent:
-            python_indent = None
-        if translate_indent is not None and indent <= translate_indent:
-            translate_indent = None
-        if screen_indent is not None and indent <= screen_indent:
-            screen_indent = None
-
-        stripped = strip_comment(stripped_full).strip()
-
-        if python_indent is None:
-            if _PY_OPEN_RE.match(stripped):
-                python_indent = indent
-                index += 1
-                continue
-            if _TRANSLATE_RE.match(stripped):
-                translate_indent = indent
-                index += 1
-                continue
-            if _SCREEN_OPEN_RE.match(stripped):
-                screen_indent = indent
+        if column == 0:
+            if not stripped_full.strip() or stripped_full.startswith("#"):
                 index += 1
                 continue
 
-            directive = _RPY_MONOLOGUE_RE.match(stripped)
-            if directive:
-                monologue_delimiter = _MONOLOGUE_DELIMITERS[directive.group(1)]
-                index += 1
-                continue
+            if python_indent is not None and indent <= python_indent:
+                python_indent = None
+            if translate_indent is not None and indent <= translate_indent:
+                translate_indent = None
+            if screen_indent is not None and indent <= screen_indent:
+                screen_indent = None
 
-        triple = _first_triple(line)
+            stripped = strip_comment(stripped_full).strip()
+
+            if python_indent is None:
+                if _PY_OPEN_RE.match(stripped):
+                    python_indent = indent
+                    index += 1
+                    column = 0
+                    continue
+                if _TRANSLATE_RE.match(stripped):
+                    translate_indent = indent
+                    index += 1
+                    column = 0
+                    continue
+                if _SCREEN_OPEN_RE.match(stripped):
+                    screen_indent = indent
+                    index += 1
+                    column = 0
+                    continue
+
+                directive = _RPY_MONOLOGUE_RE.match(stripped)
+                if directive:
+                    monologue_delimiter = _MONOLOGUE_DELIMITERS[directive.group(1)]
+                    index += 1
+                    column = 0
+                    continue
+        else:
+            stripped = stripped_full.strip()
+
+        triple = _first_triple(line, column)
         if triple is None:
             index += 1
+            column = 0
             continue
 
         start, delimiter, raw = triple
@@ -541,7 +550,19 @@ def _extract_triple_strings(
                     )
 
         spans.append((absolute_start, after))
-        index = text.count("\n", 0, after) + 1
+        new_line = text.count("\n", 0, after)
+        new_column = after - offsets[new_line] if new_line < len(offsets) else 0
+        if new_line >= len(lines):
+            index = len(lines)
+            column = 0
+        else:
+            # Avoid an infinite loop if no progress was made.
+            if new_line == index and new_column <= column:
+                index += 1
+                column = 0
+            else:
+                index = new_line
+                column = new_column
 
     return _mask_spans(text, spans)
 
