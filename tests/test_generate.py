@@ -143,3 +143,33 @@ def test_render_units_uses_identifier_and_comment() -> None:
     assert "translate french start_abc:" in rendered
     assert '# e "Hello"' in rendered
     assert '    e "Bonjour"' in rendered
+
+
+def test_menu_filter_source_is_engine_safe() -> None:
+    """The filter must be opt-in-safe: no override of a game-set filter."""
+    source = generate.menu_filter_source("french")
+    assert "init 999 python:" in source
+    assert "if config.say_menu_text_filter is None:" in source
+    assert "config.say_menu_text_filter = _renpy_pipeline_menu_filter" in source
+    assert "Language: french" in source
+    # An empty catalogue entry must never blank a menu choice.
+    assert "if not translated or not translated.strip():" in source
+    assert "return text" in source
+
+
+def test_menu_filter_source_rejects_bad_language() -> None:
+    with pytest.raises(Exception):
+        generate.menu_filter_source("../evil")
+
+
+def test_write_menu_filter_writes_next_to_translations(tmp_path) -> None:
+    written = generate.write_menu_filter("french", str(tmp_path / "game"))
+    assert written.endswith(str(pathlib.Path("tl") / "french" / "zz_menu_filter.rpy"))
+    assert pathlib.Path(written).read_text(encoding="utf-8") == generate.menu_filter_source("french")
+    with pytest.raises(generate.GenerationError):
+        generate.write_menu_filter("french", str(tmp_path / "game"))
+
+
+def test_write_menu_filter_apk_layout(tmp_path) -> None:
+    written = generate.write_menu_filter("french", str(tmp_path), layout=generate.LAYOUT_APK)
+    assert written.replace("\\", "/").endswith("assets/x-game/x-tl/x-french/x-zz_menu_filter.rpy")

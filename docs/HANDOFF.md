@@ -1,5 +1,42 @@
 # Handoff
 
+## State at the end of phase 6 (menu filter)
+
+* Branch: `feat/renpy-pipeline-phase6-menu-filter` (from
+  `feat/renpy-pipeline-phase5`).
+* Menu captions and choices are now translated: the pipeline generates
+  `tl/<language>/zz_menu_filter.rpy`, which installs
+  `renpy.translate_string` as `config.say_menu_text_filter` at `init 999`,
+  only when the game has not defined a filter itself, and keeps the source
+  text when a catalogue entry is empty.
+* Delivery `out/phase4_unspoken/game/tl/french/` now has 21 files; the 20
+  pre-existing ones are **byte-identical** (SHA-256), so no translated text
+  changed.
+* Verified on the real Ren'Py 8.5.1 engine: French menus (`MENU 01..04`),
+  French dialogue re-rendered, English unchanged, Chinese served by its own
+  catalogue, Vietnamese kept on the source text by the fallback. Raw
+  `translate_string` blanks the Vietnamese menus (its catalogue has 956
+  blocks and 0 words), which is why the fallback is required.
+* Lint: 0 exceptions and the same 2 pre-existing warnings as the no-French
+  baseline; 481 blocks / 4 282 words in French.
+* Tests: `146 passed, 2 skipped` (4 new `write_menu_filter` tests).
+* Report: `reports/PHASE6_REPORT.md`. Captures:
+  `out/phase5_validation/final_shots/menu_phone_real_french.png` (the game's
+  own phone screen with the three French choices) and `menu_phone_french.png`.
+* Validation harness fix: `build_validation_tree.py` now skips the shipped
+  `tl/None/common.rpym(c)`, which duplicated the decompiled `common.rpy` and
+  raised 766 start-up exceptions.
+* Still open: Android build toolchain (RAPT/RENIOS, SDK/NDK/gradle, JDK 17)
+  and the project signing key. No APK built, no PR merged, nothing published.
+
+Reproduce the engine check (SDK path below, project in
+`out/phase5_validation/french`):
+
+```bash
+cd C:/Users/Administrateur/Desktop/rnpy-sdk-8.5.1-isolated/renpy-8.5.1-sdk
+./lib/py3-windows-x86_64/python.exe renpy.py <projet> lint
+```
+
 ## State at the end of phase 5
 
 * Branch: `feat/renpy-pipeline-phase5` (from `feat/renpy-pipeline-phase4`).
