@@ -11,10 +11,13 @@ games stay outside the repository and only the pipeline is versioned here.
 Phase 1 delivers a standalone pipeline (extraction, masking, validation and
 native `tl/` generation).  Phase 2 hardens it for **direct AI translation**:
 masking is optional, and unmasked translations are still checked for tags,
-interpolations, escapes and structure.  It has no runtime dependency: Python
-3.10+ and the standard library are enough.  See
-[`reports/PHASE1_REPORT.md`](reports/PHASE1_REPORT.md) and
-[`reports/PHASE2_REPORT.md`](reports/PHASE2_REPORT.md) for exactly what is
+interpolations, escapes and structure.  Phase 4 adds `native-build`, which
+recomputes the identifiers Ren'Py itself generates, so a decompiled game can
+receive real `translate <language> <identifier>:` blocks without an SDK.  It
+has no runtime dependency: Python 3.10+ and the standard library are enough.
+See [`reports/PHASE1_REPORT.md`](reports/PHASE1_REPORT.md),
+[`reports/PHASE2_REPORT.md`](reports/PHASE2_REPORT.md) and
+[`reports/PHASE4_REPORT.md`](reports/PHASE4_REPORT.md) for exactly what is
 tested, what is still missing and what was verified on real decompiled games.
 
 ## What the pipeline does
@@ -29,7 +32,8 @@ tested, what is still missing and what was verified on real decompiled games.
    present with the same multiplicity, no marker may survive, the result must be
    a valid Ren'Py literal, and no control character or prose-free value may
    slip through.
-4. **Generate** native translation files:
+4. **Generate** native translation files (`native-build` writes real
+   `<identifier>` blocks without an SDK, `generate` writes `strings` blocks):
    * `translate <language> strings:` with `old`/`new` pairs, or
    * `translate <language> <identifier>:` blocks filled into the skeletons
      produced by `renpy translate` (identifiers are never invented).
@@ -83,6 +87,11 @@ python -m renpy_pipeline generate ... --layout apk --out path\to\apk --force-lan
 ### Native `renpy translate` skeletons
 
 ```powershell
+# No SDK? Recompute the engine's identifiers from the sources themselves.
+python -m renpy_pipeline native-build --units units.json `
+    --translations translations.json --game path\to\project\game `
+    --language french --layout pc --out path\to\project\game
+
 python -m renpy_pipeline native-parse path\to\project\game\tl\french
 python -m renpy_pipeline native-apply path\to\project\game\tl\french\script.rpy `
     --translations translations.json --out script.filled.rpy --language french

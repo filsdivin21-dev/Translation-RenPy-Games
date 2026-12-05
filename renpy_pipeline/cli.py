@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-from . import generate, mask, native, scan, validate, xprefix
+from . import generate, mask, native, nativegen, scan, validate, xprefix
 from .scan import Unit
 
 
@@ -282,6 +282,41 @@ def cmd_native_parse(args: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def cmd_native_build(args: argparse.Namespace) -> int:
+    units = _load_units(args.units)
+    translations = _load_translations(args.translations)
+
+    stats = nativegen.write_dialogue_tree(
+        args.game,
+        units,
+        translations,
+        args.language,
+        args.out,
+        layout=args.layout,
+        overwrite=args.force,
+    )
+
+    for path in stats.files:
+        print(f"written: {path}")
+    print(f"blocks: {stats.blocks}")
+    print(f"statements: {stats.units}")
+    for problem in stats.problems:
+        print(f"PROBLEM {problem}")
+
+    if stats.units == 0:
+        print("ERROR no dialogue unit to write")
+        return 1
+
+    tl_dir = generate.tl_directory(args.out, args.layout, args.language)
+    report = validate.check_tl_directory(tl_dir, args.language)
+    _print_report(report)
+
+    if args.json:
+        _write_json(args.json, report.to_dict())
+
+    return 0 if report.ok and not stats.problems else 1
+
+
 def cmd_native_apply(args: argparse.Namespace) -> int:
     translations = _load_translations(args.translations)
     stats = native.apply_translations(
@@ -372,6 +407,20 @@ def build_parser() -> argparse.ArgumentParser:
     native_parse.add_argument("tl", help="tl/<language> directory")
     native_parse.add_argument("--json", help="write the list as JSON")
     native_parse.set_defaults(func=cmd_native_parse)
+
+    native_build = subparsers.add_parser(
+        "native-build",
+        help="write translate blocks using engine-identical identifiers (no SDK)",
+    )
+    native_build.add_argument("--units", required=True, help="units JSON produced by scan")
+    native_build.add_argument("--translations", required=True, help="JSON map unit id/source -> translation")
+    native_build.add_argument("--game", required=True, help="game/ directory holding the .rpy sources")
+    native_build.add_argument("--language", default="french")
+    native_build.add_argument("--layout", choices=generate.LAYOUTS, default=generate.LAYOUT_PC)
+    native_build.add_argument("--out", required=True, help="game/ directory (pc) or APK root (apk)")
+    native_build.add_argument("--force", action="store_true", help="overwrite existing files")
+    native_build.add_argument("--json", help="write the post-generation report as JSON")
+    native_build.set_defaults(func=cmd_native_build)
 
     native_apply = subparsers.add_parser(
         "native-apply", help="fill one renpy translate skeleton"

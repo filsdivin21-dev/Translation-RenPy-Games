@@ -29,6 +29,7 @@ decompiled game (read-only)
 | `mask.py` | Replace protected fragments with `[[R<n>]]` markers, restore them, and expose token multisets/sequences for validation.  Masking is optional; direct translations validate without it. |
 | `scan.py` | Line-based extraction of say statements, menu choices, `_()` calls, `_p("""...""")` values, screen `text`/`textbutton`/`label` literals, triple-quoted monologues, and `translate <lang> strings` `old` keys from `.rpy` files. |
 | `native.py` | Parse and fill the skeletons produced by `renpy translate`; never invent an identifier. |
+| `nativegen.py` | Reproduce the engine's identifier algorithm (`Restructurer.create_translate`, `encode_say_string`) to write real `translate <language> <identifier>:` blocks when no SDK is available.  Verified against the 481 identifiers Ren'Py generated for the pilot game. |
 | `validate.py` | Token-preservation gate, literal validity, language consistency, duplicate detection, control-character and prose checks, `config.language` audit. |
 | `generate.py` | Render `translate <language> strings:` or `<identifier>:` blocks, in `pc` or `apk` layout. |
 | `xprefix.py` | Add/strip the Android `x-` prefix per path component and rebuild a `game/` tree from `assets/x-game`. |
@@ -80,13 +81,22 @@ The pipeline therefore has two modes:
   containing several statements, the source string is the key
   (`<identifier>#<index>` internally) because one identifier covers the whole
   block.
+* **native mode without the SDK** (`native-build`): `nativegen` recomputes the
+  identifier from the source text — `md5(code + "\\r\\n")[:8]` prefixed with
+  the label — which is exactly what the engine does.  On Ren'Py 8.5.3 each say
+  statement of the pilot forms its own block, so the digest is per statement.
+  The result is verifiable: the 481 identifiers computed for
+  `07-UnspokenWords` match the 481 identifiers the engine had generated for the
+  same script.  Menu-choice identifiers follow the same rule but could not be
+  cross-checked, and are reported as such.
 
 ## Invariants enforced
 
 1. **Language identity** — `tl/<dir>`, `translate <dir>` and `config.language`
    must name the same language.  The canonical id is lowercase (`french`).
 2. **No invented identifiers** — every `<identifier>` block must come from
-   `renpy translate`; `auto_*` is rejected.
+   `renpy translate` or be reproducible with `nativegen` (same algorithm, same
+   digest); `auto_*` is rejected.
 3. **No lost protected fragment** — tags, interpolations, escapes and newlines
    are compared as a multiset; strict mode also checks order.
 4. **No surviving marker** — `[[R0]]` in a final translation is an error.

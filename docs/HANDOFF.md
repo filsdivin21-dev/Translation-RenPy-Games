@@ -1,5 +1,42 @@
 # Handoff
 
+## State at the end of phase 4
+
+* Branch: `feat/renpy-pipeline-phase4` (from `feat/renpy-pipeline-phase2`).
+* New module: `renpy_pipeline/nativegen.py` (`native-build` CLI command) —
+  recomputes the identifiers Ren'Py generates, so a decompiled game can get
+  real `translate <language> <identifier>:` blocks without an SDK.
+* Tests: `141 passed, 2 skipped`.
+* Pilot `07-UnspokenWords`: 906 units scanned, 733 translatable units
+  (667 distinct texts) translated, 492 `translate` blocks + 227 `strings`
+  entries written, 0 validation error.  All 481 dialogue identifiers match the
+  ones the engine generated for the same script.
+* Report: `reports/PHASE4_REPORT.md`.
+* No game text is committed: the generated `tl/french` tree lives in
+  `out/phase4_unspoken/` (git-ignored).
+
+To reproduce the pilot output (game kept outside the repository):
+
+```powershell
+python -m renpy_pipeline scan path\to\game --json out\units.json
+# translate the JSON, then validate
+python -m renpy_pipeline validate out\pairs.json --json out\validation.json
+# dialogue + menu blocks (engine identifiers)
+python -m renpy_pipeline native-build --units out\units.json `
+    --translations out\translations.json --game path\to\game `
+    --language french --layout pc --out path\to\game
+# UI strings (`_()`, screen text) in the same tree
+python -m renpy_pipeline generate --units out\ui_units.json `
+    --translations out\translations.json --language french `
+    --layout pc --out path\to\game --force
+python -m renpy_pipeline check path\to\game\tl\french --language french --sources out\units.json
+```
+
+`native-build` and `generate` write the same relative file (e.g.
+`script.rpy`), so run `native-build` last only if the strings file has already
+been merged; otherwise concatenate both outputs per file, as the phase 4 build
+script does.  Order inside a file does not matter to the engine.
+
 ## State at the end of phase 1
 
 * Branch: `feat/renpy-pipeline-phase1` (from `main`, never modified directly).
@@ -38,29 +75,37 @@ intermediate files.
 
 * Local Python: 3.14.6 with pytest 9.1.1.  Python 3.11 is also installed; there
   is no 3.12.
-* The local Ren'Py SDK (`renpy-8.5.3-sdk`) cannot run on this machine: the
-  bundled interpreter has a frozen build prefix (`\home\tom\...`), so it fails
-  with `ModuleNotFoundError: No module named 'encodings'`; `renpy.exe` fails the
-  same way, and system Python cannot import the py312 C extensions.  As a
-  consequence `tests/test_sdk_lint.py` is skipped unless `RENPY_SDK` points to
-  a **working** SDK.
+* The local Ren'Py SDK (`renpy-8.5.3-sdk`) cannot run on this machine:
+  the bundled interpreter has a frozen build prefix (`/home/tom/...`) **and**
+  `lib/python3.12` has no standard library, so it fails with
+  `ModuleNotFoundError: No module named 'encodings'`.  Supplying the official
+  3.12 stdlib (`python-3.12.10-embed-amd64` → `lib/python312.zip`) makes the
+  interpreter start, but the SDK sources are themselves incomplete:
+  `bootstrap.py` has `try: pass` instead of importing Ren'Py, `import_all()`
+  never imports `renpy.object`/`renpy.revertable`, and `renpy/display/core.py`
+  then fails on `renpy.display.render`.  A real `lint` therefore needs a clean
+  official SDK (or a Linux container), not a configuration fix.  The SDK was
+  left untouched (temporary patches reverted, added zip removed) and
+  `tests/test_sdk_lint.py` stays skipped unless `RENPY_SDK` points to a
+  **working** SDK.
 * The corpus lives in `C:\Users\Administrateur\Downloads\Translation-RenPy-Games`
   and is **not** a git repository.  It must stay outside this repository.
 * Git credentials for `filsdivin21-dev` are in the Windows Credential Manager;
   the GitHub CLI (`gh`) is not installed.  `git ls-remote` works.
 
-## What remains (phase 2 candidates)
+## What remains (phase 5 candidates)
 
-1. Run `tests/test_sdk_lint.py` on a machine with a working Ren'Py SDK
-   (`renpy lint` on a generated project) and record the result in the report.
-2. Scan `screen`-language strings that are not wrapped in `_()`; today they are
-   only covered by the native `renpy translate` route.
-3. Support triple-quoted (monologue) strings.
-4. Build a thin translation-provider interface (the pipeline deliberately stops
-   at "masked text in / translations out").
-5. Validate on the full 21-game corpus (outside the repository) and publish
+1. Run `tests/test_sdk_lint.py` with a clean Ren'Py SDK and record the result;
+   run the game once to check line wrapping, fonts and scene flow.
+2. Verify menu-choice identifiers: the shipped Chinese catalogue contains no
+   menu block, so the 11 `episode1_*` blocks of the pilot are unconfirmed.
+3. Translate the 626 engine `common` strings (`tl/chinese/common.rpy` shows the
+   source list) so the built-in menus are French too.
+4. Validate on the remaining 20 games (outside the repository) and publish
    aggregate metrics only — never game text.
-6. Rebuild/sign APKs is explicitly out of scope for phase 1.
+5. Build a thin translation-provider interface (the pipeline deliberately stops
+   at "texts in / translations out").
+6. Rebuild/sign APKs stays out of scope until the rights question is settled.
 
 ## Conventions to preserve
 
