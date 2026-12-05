@@ -1,0 +1,15 @@
+{
+  "game_id": "01-Artifice",
+  "source_language": "english",
+  "target_language": "french",
+  "renpy_version": "8.5.1",
+  "skip": {
+    "enabled": true,
+    "inventory": "skip_inventories/01-Artifice.skip.json"
+  },
+  "batch_size": 50,
+  "validate": true,
+  "markers": {
+    "forbid_ts_markers_in_output": true
+  }
+}
